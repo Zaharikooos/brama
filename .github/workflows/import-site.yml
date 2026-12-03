@@ -1,0 +1,20 @@
+name: Import website source
+on:
+  push:
+    branches: [main]
+    paths: [.github/workflows/import-site.yml]
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Import site files
+        run: |
+          unzip -q brama-site.zip
+          test -f index.html && test -f news-server/server.mjs
+          git rm brama-site.zip
+          git add index.html about assets beliefs give ministry news-server prayer watch
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Import church website and news bot'
+          git push origin HEAD:main
