@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Brama do Nieba — Kościół Boży w Polsce</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/site.css">
+<script defer src="../assets/js/site.js"></script>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="main-nav">
+  <div class="main-nav-logo">
+    <img src="../assets/images/logo.svg" alt="" class="nav-logo-img">
+    <div class="nav-logo">Brama do <span>Nieba</span></div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="../index.html" data-page="../index.html" data-i18n="nav_home">Главная</a></li>
+    <li><a href="../about/index.html" data-page="../about/index.html" data-i18n="nav_about">О нас</a></li>
+    <li><a href="../watch/index.html" data-page="../watch/index.html" data-i18n="nav_watch">Смотреть</a></li>
+    <li><a href="index.html" data-page="index.html" data-i18n="nav_ministry">Служение</a></li>
+    <li><a href="../beliefs/index.html" data-page="../beliefs/index.html" data-i18n="nav_beliefs">Вера</a></li>
+    <li><a href="../give/index.html" data-page="../give/index.html" data-i18n="nav_give">Пожертвование</a></li>
+    <li><a href="../prayer/index.html" data-page="../prayer/index.html" data-i18n="nav_prayer">Молитва</a></li>
+  </ul>
+  <div style="display:flex;align-items:center;gap:1rem;">
+    <div class="lang-switcher">
+      <button class="lang-btn active" onclick="setLang('ru')">RU</button>
+      <button class="lang-btn" onclick="setLang('pl')">PL</button>
+      <button class="lang-btn" onclick="setLang('uk')">UK</button>
+      <button class="lang-btn" onclick="setLang('en')">EN</button>
+    </div>
+    <div class="burger" id="burger" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobile-menu">
+  <a href="../index.html" data-page="../index.html" data-i18n="nav_home">Главная</a>
+  <a href="../about/index.html" data-page="../about/index.html" data-i18n="nav_about">О нас</a>
+  <a href="../watch/index.html" data-page="../watch/index.html" data-i18n="nav_watch">Смотреть</a>
+  <a href="index.html" data-page="index.html" data-i18n="nav_ministry">Служение</a>
+  <a href="../beliefs/index.html" data-page="../beliefs/index.html" data-i18n="nav_beliefs">Вера</a>
+  <a href="../give/index.html" data-page="../give/index.html" data-i18n="nav_give">Пожертвование</a>
+  <a href="../prayer/index.html" data-page="../prayer/index.html" data-i18n="nav_prayer">Молитва</a>
+  <div class="mobile-lang">
+    <button class="lang-btn active" onclick="setLang('ru')">RU</button>
+    <button class="lang-btn" onclick="setLang('pl')">PL</button>
+    <button class="lang-btn" onclick="setLang('uk')">UK</button>
+    <button class="lang-btn" onclick="setLang('en')">EN</button>
+  </div>
+</div>
+
+<div id="page-ministry" class="page active">
+  <div class="page-hero">
+    <div class="section-label" style="justify-content:center" data-i18n="nav_ministry">Служение</div>
+    <h1 class="page-hero-title reveal" data-i18n="ministry_title">Наши <em>служения</em></h1>
+  </div>
+
+  <section style="background:var(--white);">
+    <div class="section-inner">
+
+      <!-- TABS -->
+      <div class="ministry-tabs" role="tablist">
+        <button class="min-tab active" onclick="showMinTab('ministers', this)" data-i18n="tab_ministers">Наши служители</button>
+        <button class="min-tab" onclick="showMinTab('sundays', this)" data-i18n="tab_sundays">Воскресенья</button>
+        <button class="min-tab" onclick="showMinTab('departments', this)" data-i18n="tab_departments">Служения</button>
+        <button class="min-tab" onclick="showMinTab('community', this)" data-i18n="tab_community">Жизнь церкви</button>
+      </div>
+
+      <!-- MINISTERS -->
+      <div id="min-ministers" class="min-panel active">
+        <div class="section-label" data-i18n="label_ministers">Команда церкви</div>
+        <h2 class="section-title" data-i18n="ministers_title">Наши служители</h2>
+        <div class="ministers-grid">
+          <div class="minister-card">
+            <div class="minister-img"><img src="../assets/images/pastor.jpg" alt=""></div>
+            <div class="minister-info">
+              <div class="minister-role" data-i18n="role_pastor">Пастор</div>
+              <div class="minister-name" data-i18n="team_pastor">Володимир Горох</div>
+              <div class="minister-bio" data-i18n="pastor_short">Возглавляет церковь с любовью и видением.</div>
+            </div>
+          </div>
+          <div class="minister-card">
+            <div class="minister-img"><img src="../assets/images/stepan.jpg" alt=""></div>
+            <div class="minister-info">
+              <div class="minister-role" data-i18n="role_deacon">Диакон</div>
+              <div class="minister-name" data-i18n="deacon_name">Степан Сематьюк</div>
+              <div class="minister-bio" data-i18n="deacon_bio">Поддерживает жизнь общины в практическом служении и заботе.</div>
+            </div>
+          </div>
+          <div class="minister-card">
+            <div class="minister-img"><img src="../assets/images/stepan.jpg" alt=""></div>
+            <div class="minister-info">
+              <div class="minister-role" data-i18n="role_youth_leader">Молодёжный лидер</div>
+              <div class="minister-name" data-i18n="team_petya">Петя</div>
+            </div>
+          </div>
+          <div class="minister-card">
+            <div class="minister-img"><img src="../assets/images/pastor.jpg" alt=""></div>
+            <div class="minister-info">
+              <div class="minister-role" data-i18n="role_youth_leader">Молодёжный лидер</div>
+              <div class="minister-name" data-i18n="team_ilya">Илья</div>
+            </div>
+          </div>
+          <div class="minister-card">
+            <div class="minister-img"><img src="../assets/images/zakhar.jpg" alt=""></div>
+            <div class="minister-info">
+              <div class="minister-role" data-i18n="role_home_group_leader">Лидер домашней группы</div>
+              <div class="minister-name" data-i18n="team_zakhar">Захар Шабалин</div>
+            </div>
+          </div>
+          <div class="minister-card">
+            <div class="minister-img"><img src="../assets/images/stepan.jpg" alt=""></div>
+            <div class="minister-info">
+              <div class="minister-role" data-i18n="role_bible_study">Разбор Библии</div>
+              <div class="minister-name" data-i18n="team_petya">Петя</div>
+            </div>
+          </div>
+          <div class="minister-card">
+            <div class="minister-img"><img src="../assets/images/karina.jpg" alt=""></div>
+            <div class="minister-info">
+              <div class="minister-role" data-i18n="dept_tag_media">Медиа</div>
+              <div class="minister-name" data-i18n="team_media">Алина</div>
+            </div>
+          </div>
+          <div class="minister-card">
+            <div class="minister-img"><img src="../assets/images/karina.jpg" alt=""></div>
+            <div class="minister-info">
+              <div class="minister-role" data-i18n="role_children">Детское служение</div>
+              <div class="minister-name" data-i18n="children_name">Карина</div>
+              <div class="minister-bio" data-i18n="children_bio">Ведёт детей к живому познанию Бога через игру и Слово.</div>
+            </div>
+          </div>
+        </div>
+        <section class="home-groups" aria-labelledby="home-groups-title">
+          <h3 id="home-groups-title" class="section-title" data-i18n="role_home_groups">Домашняя группа</h3>
+          <div class="ministers-grid">
+            <div class="minister-card">
+              <div class="minister-img"><img src="../assets/images/zakhar.jpg" alt=""></div>
+              <div class="minister-info">
+                <div class="minister-name" data-i18n="home_group_zakhar">Домашняя группа Захара</div>
+              </div>
+            </div>
+            <div class="minister-card">
+              <div class="minister-img"><img src="../assets/images/stepan.jpg" alt=""></div>
+              <div class="minister-info">
+                <div class="minister-name" data-i18n="home_group_roma">Домашняя группа Ромы</div>
+              </div>
+            </div>
+            <div class="minister-card">
+              <div class="minister-img"><img src="../assets/images/pastor.jpg" alt=""></div>
+              <div class="minister-info">
+                <div class="minister-name" data-i18n="home_group_aleksey">Домашняя группа Алексея</div>
+              </div>
+            </div>
+            <div class="minister-card">
+              <div class="minister-img"><img src="../assets/images/karina.jpg" alt=""></div>
+              <div class="minister-info">
+                <div class="minister-name" data-i18n="home_group_masha">Домашняя группа Маши</div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- SUNDAYS -->
+      <div id="min-sundays" class="min-panel">
+        <div class="section-label" data-i18n="tab_sundays">Наши воскресенья</div>
+        <h2 class="section-title" data-i18n="sundays_title">Каждое воскресенье — <em>особенное</em></h2>
+        <p class="section-body" data-i18n="sundays_text">Церковь — это место, куда можно прийти пораньше, выпить кофе, поговорить с друзьями, а затем участвовать в богослужении, где мы поклоняемся Богу, молимся друг за друга и слышим вдохновляющее слово.</p>
+        <div class="feature-cards" style="margin-top:2.5rem">
+          <div class="feature-card"><div class="feature-icon">☕</div><h4 data-i18n="sun_coffee">Кофе и общение</h4><p data-i18n="sun_coffee_text">Приходите пораньше — с кофе и добрым разговором начинается воскресенье.</p></div>
+          <div class="feature-card"><div class="feature-icon">🎵</div><h4 data-i18n="sun_worship">Поклонение</h4><p data-i18n="sun_worship_text">Живая музыка и искреннее поклонение — сердце каждого воскресенья.</p></div>
+          <div class="feature-card"><div class="feature-icon">📖</div><h4 data-i18n="sun_word">Слово</h4><p data-i18n="sun_word_text">Вдохновляющая проповедь, которая меняет жизнь и формирует характер.</p></div>
+          <div class="feature-card"><div class="feature-icon">🙏</div><h4 data-i18n="sun_prayer">Молитва</h4><p data-i18n="sun_prayer_text">Мы молимся друг за друга — потому что в единстве сила.</p></div>
+        </div>
+      </div>
+
+      <!-- DEPARTMENTS -->
+      <div id="min-departments" class="min-panel">
+        <div class="section-label" data-i18n="tab_departments">Служения</div>
+        <h2 class="section-title" data-i18n="dept_title">Отделы <em>церкви</em></h2>
+        <p class="section-body" data-i18n="dept_intro">Каждое служение — это особый призыв. Здесь каждый человек может найти своё место и раскрыть данные Богом таланты.</p>
+
+        <div class="dept-grid">
+
+          <div class="dept-card">
+            <div class="dept-img"><img src="../assets/images/vos.jpg" alt=""></div>
+            <div class="dept-body">
+              <div class="dept-tag" data-i18n="dept_tag_sunday">Богослужение</div>
+              <h3 class="dept-name" data-i18n="dept_sunday_name">Воскресное служение</h3>
+              <p class="dept-desc" data-i18n="dept_sunday_desc">Сердце церкви — воскресное богослужение. Мы собираемся вместе для поклонения, молитвы и слышания Слова Божьего. Каждое воскресенье — особая встреча с живым Богом.</p>
+            </div>
+          </div>
+
+          <div class="dept-card">
+            <div class="dept-img"><img src="../assets/images/dom.png" alt=""></div>
+            <div class="dept-body">
+              <div class="dept-tag" data-i18n="dept_tag_hg">Общение</div>
+              <h3 class="dept-name" data-i18n="dept_hg_name">Домашние группы</h3>
+              <p class="dept-desc" data-i18n="dept_hg_desc">Настоящие отношения строятся в малых группах. Домашние группы — это пространство честности, молитвы и поддержки. Здесь не нужно притворяться — здесь принимают такими, какие вы есть.</p>
+            </div>
+          </div>
+
+          <div class="dept-card">
+            <div class="dept-img"><img src="../assets/images/of1.png" alt=""></div>
+            <div class="dept-body">
+              <div class="dept-tag" data-i18n="dept_tag_bible">Общение</div>
+              <h3 class="dept-name" data-i18n="dept_bible_name">Разбор Библии</h3>
+              <p class="dept-desc" data-i18n="dept_bible_desc">Мы собираемся, чтобы вместе изучать Слово Божье. Разбор Библии — это место, где Писание оживает и говорит в конкретную жизнь каждого участника.</p>
+            </div>
+          </div>
+
+          <div class="dept-card">
+            <div class="dept-img"><img src="../assets/images/mol.JPG" alt=""></div>
+            <div class="dept-body">
+              <div class="dept-tag" data-i18n="dept_tag_prayer">Молитва</div>
+              <h3 class="dept-name" data-i18n="dept_prayer_name">Молитвенное служение</h3>
+              <p class="dept-desc" data-i18n="dept_prayer_desc">Молитва — фундамент всего, что мы делаем. Молитвенное служение объединяет людей, которые верят в силу разговора с Богом. Мы молимся за церковь, за город, за каждую жизнь.</p>
+            </div>
+          </div>
+
+          <div class="dept-card">
+            <div class="dept-img"><img src="../assets/images/of1.png" alt=""></div>
+            <div class="dept-body">
+              <div class="dept-tag" data-i18n="dept_tag_youth">Молодёжь</div>
+              <h3 class="dept-name" data-i18n="dept_youth_name">Молодёжное служение</h3>
+              <p class="dept-desc" data-i18n="dept_youth_desc">Молодое поколение — это не будущее церкви, это её настоящее. Мы создаём пространство, где молодые люди могут встретить Бога, найти друзей и раскрыть своё призвание.</p>
+            </div>
+          </div>
+
+          <div class="dept-card">
+            <div class="dept-img"><img src="../assets/images/pop.JPG" alt=""></div>
+            <div class="dept-body">
+              <div class="dept-tag" data-i18n="dept_tag_pop">Молитва</div>
+              <h3 class="dept-name" data-i18n="dept_youth_pop">Душепопечение</h3>
+              <p class="dept-desc" data-i18n="dept_youth_desc">Молодое поколение — это не будущее церкви, это её настоящее. Мы создаём пространство, где молодые люди могут встретить Бога, найти друзей и раскрыть своё призвание.</p>
+            </div>
+          </div>
+
+          <div class="dept-card">
+            <div class="dept-img"><img src="../assets/images/wom.JPG" alt=""></div>
+            <div class="dept-body">
+              <div class="dept-tag" data-i18n="dept_tag_women">Общение</div>
+              <h3 class="dept-name" data-i18n="dept_women_name">Женское служение</h3>
+              <p class="dept-desc" data-i18n="dept_women_desc">Место, где женщины могут расти духовно, поддерживать друг друга и вместе познавать Бога. Встречи, молитва, изучение Слова — для каждой женщины в нашей общине.</p>
+            </div>
+          </div>
+
+          <div class="dept-card">
+            <div class="dept-img"><img src="../assets/images/det.PNG" alt=""></div>
+            <div class="dept-body">
+              <div class="dept-tag" data-i18n="dept_tag_children">Дети</div>
+              <h3 class="dept-name" data-i18n="dept_children_name">Детское служение</h3>
+              <p class="dept-desc" data-i18n="dept_children_desc">Каждый ребёнок — это особенный дар от Бога. Детское служение создаёт безопасное и радостное пространство, где дети познают Бога через игру, творчество и Слово.</p>
+            </div>
+          </div>
+
+          <div class="dept-card">
+            <div class="dept-img"><img src="../assets/images/fam.jpeg" alt=""></div>
+            <div class="dept-body">
+              <div class="dept-tag" data-i18n="dept_tag_fa,">Семьи</div>
+              <h3 class="dept-name" data-i18n="dept_fam_name">Семейное служение</h3>
+              <p class="dept-desc" data-i18n="dept_children_desc">Каждый ребёнок — это особенный дар от Бога. Детское служение создаёт безопасное и радостное пространство, где дети познают Бога через игру, творчество и Слово.</p>
+            </div>
+          </div>
+
+          <div class="dept-card">
+            <div class="dept-img"><img src="../assets/images/zol.JPG" alt=""></div>
+            <div class="dept-body">
+              <div class="dept-tag" data-i18n="dept_tag_senior">Старшее поколение</div>
+              <h3 class="dept-name" data-i18n="dept_senior_name">Золотой век</h3>
+              <p class="dept-desc" data-i18n="dept_senior_desc">Служение для зрелых членов общины. Мудрость, опыт и глубина веры — это бесценное сокровище. Золотой век — место общения, поддержки и совместного роста для старшего поколения.</p>
+            </div>
+          </div>
+
+          <div class="dept-card">
+            <div class="dept-img"><img src="../assets/images/of1.png" alt=""></div>
+            <div class="dept-body">
+              <div class="dept-tag" data-i18n="dept_tag_food">Помощь</div>
+              <h3 class="dept-name" data-i18n="dept_food_name">Bank Żywności</h3>
+              <p class="dept-desc" data-i18n="dept_food_desc">Мы верим в практическую любовь. Bank Żywności — это служение помощи нуждающимся: продукты, поддержка, присутствие рядом. Потому что вера без дел мертва.</p>
+            </div>
+          </div>
+
+          <div class="dept-card">
+            <div class="dept-img"><img src="../assets/images/of1.png" alt=""></div>
+            <div class="dept-body">
+              <div class="dept-tag" data-i18n="dept_tag_media">Медиа</div>
+              <h3 class="dept-name" data-i18n="dept_media_name">Медиаслужение</h3>
+              <p class="dept-desc" data-i18n="dept_media_desc">В цифровом мире важно звучать. Медиаслужение отвечает за трансляции, фото, видео, социальные сети и сайт. Мы несём послание церкви туда, где живут люди — в онлайн.</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- COMMUNITY -->
+      <div id="min-community" class="min-panel">
+        <div class="section-label" data-i18n="tab_community">Общецерковные активности</div>
+        <h2 class="section-title" data-i18n="comm_title">Общецерковные <em>мероприятия</em></h2>
+        <p class="section-body" data-i18n="comm_text">Церковь — это не только воскресные служения, но и общение в течение недели. Мы регулярно собираемся вместе, проводим совместные мероприятия, направленные на сплочение, поддержку и развитие общей жизни</p>
+
+        <div class="dept-grid" style="margin-top:2.5rem">
+
+          <div class="dept-card">
+            <div class="dept-img"><img src="../assets/images/evan.PNG" alt=""></div>
+            <div class="dept-body">
+              <div class="dept-tag" data-i18n="comm_tag_evang">Евангелизация</div>
+              <h3 class="dept-name" data-i18n="comm_evang_name">Евангелизация</h3>
+              <p class="dept-desc" data-i18n="comm_evang_desc">Благая весть — это не только для тех, кто уже внутри. Мы выходим на улицы, в парки и общественные места, чтобы встречать людей там, где они есть, и делиться надеждой живого Бога.</p>
+            </div>
+          </div>
+
+          <div class="dept-card">
+            <div class="dept-img"><img src="../assets/images/slidef3.jpg" alt=""></div>
+            <div class="dept-body">
+              <div class="dept-tag" data-i18n="comm_tag_baptism">Подготовка к крещению</div>
+              <h3 class="dept-name" data-i18n="comm_baptism_name">Подготовка к крещению</h3>
+              <p class="dept-desc" data-i18n="comm_baptism_desc">Крещение — важный шаг в жизни каждого верующего. Мы сопровождаем тех, кто готовится к этому решению: через изучение Слова, молитву и личные встречи с пастором.</p>
+            </div>
+          </div>
+
+          <div class="dept-card">
+            <div class="dept-img"><img src="../assets/images/alf.JPG" alt=""></div>
+            <div class="dept-body">
+              <div class="dept-tag" data-i18n="comm_tag_alpha">Курс</div>
+              <h3 class="dept-name" data-i18n="comm_alpha_name">Альфа курсы</h3>
+              <p class="dept-desc" data-i18n="comm_alpha_desc">Альфа — это курс для тех, кто ищет ответы на главные вопросы жизни: «Есть ли Бог?», «Зачем я живу?», «Что дальше?». Открытое место без осуждения, где можно задать любой вопрос.</p>
+            </div>
+          </div>
+
+          <div class="dept-card">
+            <div class="dept-img"><img src="../assets/images/lag.JPG" alt=""></div>
+            <div class="dept-body">
+              <div class="dept-tag" data-i18n="comm_tag_travel">Выезды</div>
+              <h3 class="dept-name" data-i18n="comm_camps_name">Выезды в лагеря</h3>
+              <p class="dept-desc" data-i18n="comm_camps_desc">Лагерь — это особое время. Вдали от повседневности, среди природы, рядом с братьями и сёстрами — здесь происходят встречи с Богом, которые меняют жизнь навсегда.</p>
+            </div>
+          </div>
+
+          <div class="dept-card">
+            <div class="dept-img"><img src="../assets/images/gri.PNG" alt=""></div>
+            <div class="dept-body">
+              <div class="dept-tag" data-i18n="comm_tag_fun">Общение</div>
+              <h3 class="dept-name" data-i18n="comm_grill_name">Гриль</h3>
+              <p class="dept-desc" data-i18n="comm_grill_desc">Хороший огонь, вкусная еда и настоящие разговоры. Грильевые вечера — одно из самых тёплых мест, где рождается дружба и доверие в нашей общине.</p>
+            </div>
+          </div>
+
+          <div class="dept-card">
+            <div class="dept-img"><img src="../assets/images/ubo.jpeg" alt=""></div>
+            <div class="dept-body">
+              <div class="dept-tag" data-i18n="comm_tag_service">Совместное служение</div>
+              <h3 class="dept-name" data-i18n="comm_cleaning_name">Общецерковная уборка</h3>
+              <p class="dept-desc" data-i18n="comm_cleaning_desc">Вместе мы заботимся о нашем доме. Общецерковная уборка — это не просто уход за помещением, это выражение любви к церкви и друг к другу. Когда трудимся вместе — сближаемся.</p>
+            </div>
+          </div>
+
+           
+          
+          <div class="dept-card">
+            <div class="dept-img"><img src="../assets/images/worsh.jpg" alt=""></div>
+            <div class="dept-body">
+              <div class="dept-tag" data-i18n="comm_tag_service">Прославление</div>
+              <h3 class="dept-name" data-i18n="comm_evan_name">Вечер Хвалы</h3>
+              <p class="dept-desc" data-i18n="comm_evan_desc">Вместе мы заботимся о нашем доме. Общецерковная уборка — это не просто уход за помещением, это выражение любви к церкви и друг к другу. Когда трудимся вместе — сближаемся.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+
+        </div>
+      </div>
+
+      
+
+
+    </div>
+  </section>
+</div>
+
+<!-- FOOTER -->
+<footer id="main-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <h3>Brama do <em>Nieba</em></h3>
+      <p data-i18n="footer_desc">Церковь Бога в Польше. Познань.</p>
+      <div style="margin-top:1.2rem;display:flex;gap:0.8rem;flex-wrap:wrap">
+        <div class="social-link">YouTube</div>
+        <div class="social-link">Facebook</div>
+        <div class="social-link">Instagram</div>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4 data-i18n="footer_pages">Страницы</h4>
+      <ul>
+        <li><a href="../index.html" data-page="../index.html" data-i18n="nav_home">Главная</a></li>
+        <li><a href="../about/index.html" data-page="../about/index.html" data-i18n="nav_about">О нас</a></li>
+        <li><a href="../watch/index.html" data-page="../watch/index.html" data-i18n="nav_watch">Смотреть</a></li>
+        <li><a href="index.html" data-page="index.html" data-i18n="nav_ministry">Служение</a></li>
+        <li><a href="../beliefs/index.html" data-page="../beliefs/index.html" data-i18n="nav_beliefs">Вера</a></li>
+        <li><a href="../give/index.html" data-page="../give/index.html" data-i18n="nav_give">Пожертвование</a></li>
+        <li><a href="../prayer/index.html" data-page="../prayer/index.html" data-i18n="nav_prayer">Молитва</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4 data-i18n="footer_contact">Контакты</h4>
+      <ul>
+        <li><a>Poznań, ul. Eugeniusza Paukszty 1</a></li>
+        <li><a data-i18n="service_time">Воскресенье в 16:00</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2024 Brama do Nieba · Kościół Boży w Polsce</p>
+    <p data-i18n="slogan">«Жизнь рождает жизнь»</p>
+  </div>
+</footer>
+
+
+</body>
+</html>

@@ -1,0 +1,38 @@
+.church-news {
+  background: var(--bg);
+  padding-block: clamp(2.75rem, 7vw, 5rem);
+}
+.news-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+  gap: clamp(0.9rem, 2.5vw, 1.5rem);
+}
+.news-card {
+  min-width: 0;
+  padding: clamp(1.1rem, 3vw, 1.65rem);
+  background: var(--white);
+  border: 1px solid var(--gold-border);
+  border-radius: 8px;
+  box-shadow: var(--shadow-sm);
+  overflow-wrap: anywhere;
+}
+.news-card time {
+  display: block;
+  color: var(--muted);
+  font-size: 0.8rem;
+  margin-bottom: 0.55rem;
+}
+.news-card h3 {
+  font: 500 clamp(1.45rem, 3vw, 1.85rem)/1.15 var(--serif);
+  margin-bottom: 0.7rem;
+}
+.news-card p {
+  color: var(--text2);
+  line-height: 1.65;
+  white-space: pre-wrap;
+  margin: 0;
+}
+.news-empty, .news-error {
+  color: var(--muted);
+  margin: 0;
+}

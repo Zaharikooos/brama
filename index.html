@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Brama do Nieba — Kościół Boży w Polsce</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/news.css">
+<script defer src="assets/js/site.js"></script>
+<script defer src="assets/js/news.js"></script>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="main-nav">
+  <div class="main-nav-logo">
+    <img src="assets/images/logo.svg" alt="" class="nav-logo-img">
+    <div class="nav-logo">Brama do <span>Nieba</span></div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="index.html" data-page="index.html" data-i18n="nav_home">Главная</a></li>
+    <li><a href="about/index.html" data-page="about/index.html" data-i18n="nav_about">О нас</a></li>
+    <li><a href="watch/index.html" data-page="watch/index.html" data-i18n="nav_watch">Смотреть</a></li>
+    <li><a href="ministry/index.html" data-page="ministry/index.html" data-i18n="nav_ministry">Служение</a></li>
+    <li><a href="beliefs/index.html" data-page="beliefs/index.html" data-i18n="nav_beliefs">Вера</a></li>
+    <li><a href="give/index.html" data-page="give/index.html" data-i18n="nav_give">Пожертвование</a></li>
+    <li><a href="prayer/index.html" data-page="prayer/index.html" data-i18n="nav_prayer">Молитва</a></li>
+  </ul>
+  <div style="display:flex;align-items:center;gap:1rem;">
+    <div class="lang-switcher">
+      <button class="lang-btn active" onclick="setLang('ru')">RU</button>
+      <button class="lang-btn" onclick="setLang('pl')">PL</button>
+      <button class="lang-btn" onclick="setLang('uk')">UK</button>
+      <button class="lang-btn" onclick="setLang('en')">EN</button>
+    </div>
+    <div class="burger" id="burger" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobile-menu">
+  <a href="index.html" data-page="index.html" data-i18n="nav_home">Главная</a>
+  <a href="about/index.html" data-page="about/index.html" data-i18n="nav_about">О нас</a>
+  <a href="watch/index.html" data-page="watch/index.html" data-i18n="nav_watch">Смотреть</a>
+  <a href="ministry/index.html" data-page="ministry/index.html" data-i18n="nav_ministry">Служение</a>
+  <a href="beliefs/index.html" data-page="beliefs/index.html" data-i18n="nav_beliefs">Вера</a>
+  <a href="give/index.html" data-page="give/index.html" data-i18n="nav_give">Пожертвование</a>
+  <a href="prayer/index.html" data-page="prayer/index.html" data-i18n="nav_prayer">Молитва</a>
+  <div class="mobile-lang">
+    <button class="lang-btn active" onclick="setLang('ru')">RU</button>
+    <button class="lang-btn" onclick="setLang('pl')">PL</button>
+    <button class="lang-btn" onclick="setLang('uk')">UK</button>
+    <button class="lang-btn" onclick="setLang('en')">EN</button>
+  </div>
+</div>
+
+<div id="page-home" class="page active">
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-texture"></div>
+    <div class="hero-content">
+      <div class="hero-eyebrow" data-i18n="hero_eyebrow">Познань · Каждое воскресенье 16:00</div>
+      <h1 class="hero-title">Brama do <em>Nieba</em></h1>
+      <p class="hero-slogan" data-i18n="slogan">«Жизнь рождает жизнь»</p>
+      <div class="hero-ctas">
+        <button class="btn-primary" onclick="showPage('watch/index.html')" data-i18n="hero_watch">Смотреть онлайн</button>
+        <button class="btn-ghost" onclick="showPage('about/index.html')" data-i18n="hero_about">Узнать больше</button>
+      </div>
+    </div>
+    <div class="hero-scroll">
+      <div class="scroll-line"></div>
+      <span data-i18n="scroll">Прокрутите</span>
+    </div>
+  </section>
+
+  <section class="church-news" id="church-news" aria-labelledby="church-news-title">
+    <div class="section-inner">
+      <h2 class="section-title" id="church-news-title" data-i18n="church_news_title">Новости церкви</h2>
+      <div class="news-list"></div>
+      <p class="news-empty" data-i18n="church_news_empty">Объявлений пока нет.</p>
+      <p class="news-error" data-i18n="church_news_error" hidden>Новости временно недоступны.</p>
+    </div>
+  </section>
+
+  <section class="intro-section">
+    <div class="section-inner">
+      <div class="intro-grid">
+        <div class="intro-img-wrap reveal">
+          <img src="assets/images/f1.png" alt="">
+        </div>
+        <div class="reveal reveal-delay-2">
+          <div class="section-label" data-i18n="label_welcome">Добро пожаловать</div>
+          <h2 class="section-title" data-i18n="intro_title">Место, где вы <em>дома</em></h2>
+          <div class="gold-divider"></div>
+          <p class="section-body" data-i18n="intro_text">Мы верим, что людям нужно безопасное место, где они чувствуют себя как дома. Место, где Божья любовь проявляется через людей которые верят в Иисуса Христа.Познавая любовь Божию мы учимся ее проявлять в церкви и мы с удовольствием принимаем гостей а так же открыты для каждого что имеет желание присоединиться нашей духовной христианской семье.</p>
+          <br>
+          <button class="btn-ghost" onclick="showPage('about/index.html')" style="margin-top:1rem" data-i18n="our_story">Наша история</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="vision-section">
+    <div class="section-inner">
+      <div class="reveal">
+        <div class="section-label" data-i18n="label_vision">Видение</div>
+        <h2 class="section-title" data-i18n="vision_title">Наша миссия</h2>
+      </div>
+      <div class="vision-quote reveal reveal-delay-2">
+        <p data-i18n="vision_text">Мы называем церковь «Brama do nieba», потому что верим: людям нужно безопасное место, где они чувствуют себя как дома. Мы хотим делиться благодатью спасения и учить ценностям жизни в присутствии Святого Духа.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="pastor-section">
+    <div class="section-inner">
+      <div class="pastor-grid">
+        <div class="pastor-img reveal">
+          <img src="assets/images/pastor.jpg" alt="">
+        </div>
+        <div class="reveal reveal-delay-2">
+          <div class="section-label" data-i18n="label_pastor">Пастор</div>
+          <div class="pastor-badge" data-i18n="pastor_badge">Пастор церкви</div>
+          <h2 class="pastor-name" data-i18n="pastor_name">Владимир Горох</h2>
+          <div class="gold-divider"></div>
+          <p class="section-body" data-i18n="pastor_bio">Мы с моей прекрасной женой Кариной и благословенной командой с радостью благословенное славяни любовью служим церкви, неся Слово жизни и проповедуя Евангелие в Познани и далеко за её пределами.Переживая любовь Божью в церкви мы учимся ее проявлять по отношению к окружающим.Верим что Бог исцеляет и восстанавливает  жизни людей, а так же мы горим желанием делиться христианской жизнью для того что бы расширять пределы Царства Божьего в формировании и открытии церквей по всему миру.</p>
+          <button class="btn-ghost" style="margin-top:1.5rem" onclick="showPage('ministry/index.html')" data-i18n="btn_ministry">О служении</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="background: var(--bg2);">
+    <div class="section-inner">
+      <div class="section-label reveal" data-i18n="label_online">Онлайн трансляция</div>
+      <h2 class="section-title reveal reveal-delay-1" data-i18n="online_title">Смотрите <em>богослужение онлайн</em></h2>
+      <p class="section-body reveal reveal-delay-2" data-i18n="online_sub">Присоединяйтесь к нам каждое воскресенье в 16:00.</p>
+      <div class="video-container reveal" style="margin-top: 2.5rem;">
+        <iframe src="https://www.youtube.com/embed/Kgt1wDkakmc" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+      </div>
+    </div>
+  </section>
+
+  <div class="address-strip">
+    <div class="address-inner">
+      <div class="address-item">
+        <div class="address-icon">📍</div>
+        <div>
+          <div class="address-label" data-i18n="label_address">Адрес</div>
+          <div class="address-value">Poznań, ul. Eugeniusza Paukszty 1</div>
+        </div>
+      </div>
+      <div class="address-item">
+        <div class="address-icon">🕓</div>
+        <div>
+          <div class="address-label" data-i18n="label_service">Богослужение</div>
+          <div class="address-value" data-i18n="service_time">Каждое воскресенье в 16:00</div>
+        </div>
+      </div>
+      <div class="address-item">
+        <div class="address-icon">🌍</div>
+        <div>
+          <div class="address-label" data-i18n="label_part">Часть</div>
+          <div class="address-value">Kościół Boży w Polsce</div>
+        </div>
+      </div>
+      <button class="btn-primary" onclick="showPage('watch/index.html')" style="background:var(--white);color:var(--gold);" data-i18n="watch_online">Смотреть онлайн</button>
+    </div>
+  </div>
+
+  <section style="background: var(--white);">
+    <div class="section-inner">
+      <div class="section-label reveal" data-i18n="label_sundays">Наши воскресенья</div>
+      <h2 class="section-title reveal reveal-delay-1" data-i18n="sundays_home_title">Каждое воскресенье — <em>живая встреча с Богом</em></h2>
+      <p class="section-body reveal reveal-delay-2" data-i18n="sundays_home_text">Воскресенье — это не просто собрание. Это день, когда мы вместе поклоняемся, слышим Слово Божье, молимся друг за друга и строим настоящие отношения.</p>
+      <div class="feature-cards" style="margin-top: 2.5rem;">
+        <div class="feature-card reveal"><div class="feature-icon">☕</div><h4 data-i18n="fc1_title">Общение</h4><p data-i18n="fc1_text">Перед служением мы проводим время вместе — кофе, разговоры и атмосфера семьи.</p></div>
+        <div class="feature-card reveal reveal-delay-1"><div class="feature-icon">🎶</div><h4 data-i18n="fc2_title">Прославление</h4><p data-i18n="fc2_text">Живое поклонение, которое помогает сфокусироваться на Боге и открыть сердце.</p></div>
+        <div class="feature-card reveal reveal-delay-2"><div class="feature-icon">📖</div><h4 data-i18n="fc3_title">Слово</h4><p data-i18n="fc3_text">Проповедь, которая говорит в жизнь, укрепляет веру и даёт направление.</p></div>
+        <div class="feature-card reveal reveal-delay-3"><div class="feature-icon">🙏</div><h4 data-i18n="fc4_title">Молитва</h4><p data-i18n="fc4_text">Мы молимся друг за друга — потому что церковь живёт в единстве.</p></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- FOOTER -->
+<footer id="main-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <h3>Brama do <em>Nieba</em></h3>
+      <p data-i18n="footer_desc">Церковь Бога в Польше. Познань.</p>
+      <div style="margin-top:1.2rem;display:flex;gap:0.8rem;flex-wrap:wrap">
+        <div class="social-link">YouTube</div>
+        <div class="social-link">Facebook</div>
+        <div class="social-link">Instagram</div>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4 data-i18n="footer_pages">Страницы</h4>
+      <ul>
+        <li><a href="index.html" data-page="index.html" data-i18n="nav_home">Главная</a></li>
+        <li><a href="about/index.html" data-page="about/index.html" data-i18n="nav_about">О нас</a></li>
+        <li><a href="watch/index.html" data-page="watch/index.html" data-i18n="nav_watch">Смотреть</a></li>
+        <li><a href="ministry/index.html" data-page="ministry/index.html" data-i18n="nav_ministry">Служение</a></li>
+        <li><a href="beliefs/index.html" data-page="beliefs/index.html" data-i18n="nav_beliefs">Вера</a></li>
+        <li><a href="give/index.html" data-page="give/index.html" data-i18n="nav_give">Пожертвование</a></li>
+        <li><a href="prayer/index.html" data-page="prayer/index.html" data-i18n="nav_prayer">Молитва</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4 data-i18n="footer_contact">Контакты</h4>
+      <ul>
+        <li><a>Poznań, ul. Eugeniusza Paukszty 1</a></li>
+        <li><a data-i18n="service_time">Воскресенье в 16:00</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2024 Brama do Nieba · Kościół Boży w Polsce</p>
+    <p data-i18n="slogan">«Жизнь рождает жизнь»</p>
+  </div>
+</footer>
+
+
+</body>
+</html>
