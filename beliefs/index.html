@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Brama do Nieba — Kościół Boży w Polsce</title>
+<title data-i18n-title="nav_beliefs">Brama do Nieba — Kościół Boży w Polsce</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -14,10 +14,10 @@
 
 <!-- NAV -->
 <nav id="main-nav">
-  <div class="main-nav-logo">
+  <a class="main-nav-logo" href="../index.html" data-page="../index.html">
     <img src="../assets/images/logo.svg" alt="" class="nav-logo-img">
     <div class="nav-logo">Brama do <span>Nieba</span></div>
-  </div>
+  </a>
   <ul class="nav-links">
     <li><a href="../index.html" data-page="../index.html" data-i18n="nav_home">Главная</a></li>
     <li><a href="../about/index.html" data-page="../about/index.html" data-i18n="nav_about">О нас</a></li>
@@ -33,6 +33,7 @@
       <button class="lang-btn" onclick="setLang('pl')">PL</button>
       <button class="lang-btn" onclick="setLang('uk')">UK</button>
       <button class="lang-btn" onclick="setLang('en')">EN</button>
+      <button class="lang-btn" onclick="setLang('be')" lang="be" aria-label="Беларуская">BE</button>
     </div>
     <div class="burger" id="burger" onclick="toggleMenu()">
       <span></span><span></span><span></span>
@@ -54,45 +55,42 @@
     <button class="lang-btn" onclick="setLang('pl')">PL</button>
     <button class="lang-btn" onclick="setLang('uk')">UK</button>
     <button class="lang-btn" onclick="setLang('en')">EN</button>
+    <button class="lang-btn" onclick="setLang('be')" lang="be" aria-label="Беларуская">BE</button>
   </div>
 </div>
 
 <div id="page-beliefs" class="page active">
   <div class="page-hero">
-    <div class="section-label" data-i18n="nav_beliefs">Вера</div>
-    <h1 class="page-hero-title reveal" data-i18n="beliefs_title">Во что мы <em>верим</em></h1>
-    <p class="section-body reveal reveal-delay-2" style="margin:1.5rem auto 0;max-width:600px;text-align:center" data-i18n="beliefs_intro">Наша вера основана на Священном Писании и исповедании исторической христианской веры.</p>
+    <div class="section-label beliefs-hero-label" data-i18n="nav_beliefs">Вера</div>
+    <h1 class="page-hero-title reveal"><span data-i18n="beliefs_title">Во что мы</span> <em data-i18n="beliefs_title_em">верим</em></h1>
+    <p class="section-body reveal reveal-delay-2" style="margin:1.5rem auto 0;max-width:600px;text-align:center" data-i18n="beliefs_intro">Священное Писание определяет, во что мы верим и как живём. Здесь собраны шесть основных положений нашей веры и наше понимание водного крещения.</p>
   </div>
   <section style="background:var(--white);">
     <div class="section-inner">
-      <div class="section-label reveal" data-i18n="label_core">Основные убеждения</div>
-      <h2 class="section-title reveal" data-i18n="core_title">Наши <em>основы</em></h2>
+      <div class="section-label reveal" data-i18n="label_core">Основы нашей веры</div>
+      <h2 class="section-title reveal"><span data-i18n="core_title">Шесть</span> <em data-i18n="core_title_em">истин</em></h2>
       <div class="beliefs-grid">
-        <div class="belief-card reveal"><div class="belief-num">01</div><div class="belief-text" data-i18n="b1">Мы верим в Иисуса Христа, Сына Божьего: Его воплощение, искупительную жертву на кресте, воскресение, вознесение, ходатайство, царство и второе пришествие.</div></div>
-        <div class="belief-card reveal reveal-delay-1"><div class="belief-num">02</div><div class="belief-text" data-i18n="b2">Мы верим в работу Святого Духа в возрождении и освящении.</div></div>
-        <div class="belief-card reveal reveal-delay-2"><div class="belief-num">03</div><div class="belief-text" data-i18n="b3">Мы верим в крещение Святым Духом для каждого верующего.</div></div>
-        <div class="belief-card reveal"><div class="belief-num">04</div><div class="belief-text" data-i18n="b4">Мы верим в сверхъестественную работу Бога в Церкви сегодня.</div></div>
-        <div class="belief-card reveal reveal-delay-1"><div class="belief-num">05</div><div class="belief-text" data-i18n="b5">Мы верим в бессмертие человеческого духа, воскресение, последний суд, вечную жизнь и вечное осуждение.</div></div>
-        <div class="belief-card reveal reveal-delay-2"><div class="belief-num">06</div><div class="belief-text" data-i18n="b6">Мы верим в единую вселенскую Церковь — Тело Христово.</div></div>
-        <div class="belief-card reveal"><div class="belief-num">07</div><div class="belief-text" data-i18n="b7">Мы верим, что Иисус Христос — единственная Глава Церкви.</div></div>
-        <div class="belief-card reveal reveal-delay-1"><div class="belief-num">08</div><div class="belief-text" data-i18n="b8">Мы верим, что каждая поместная церковь автономна и управляется пасторами и старейшинами.</div></div>
-        <div class="belief-card reveal reveal-delay-2"><div class="belief-num">09</div><div class="belief-text" data-i18n="b9">Мы верим в священство всех верующих.</div></div>
-        <div class="belief-card reveal"><div class="belief-num">10</div><div class="belief-text" data-i18n="b10">Мы верим в два таинства: крещение и Вечерю Господню.</div></div>
+        <div class="belief-card reveal"><div class="belief-num">01</div><div class="belief-text" data-i18n="b1">Богодухновенность Библии. Писание — непогрешимое откровение Бога людям и руководство для нашей веры, убеждений и образа жизни (2 Тим. 3:15–17; 1 Фес. 2:13; 2 Пет. 1:21).</div></div>
+        <div class="belief-card reveal reveal-delay-1"><div class="belief-num">02</div><div class="belief-text" data-i18n="b2">Единый Бог. Мы верим в одного вечно существующего Бога, Творца неба и земли и Искупителя. Он открыл Себя как Отец, Сын и Святой Дух — три Личности единого Бога (Втор. 6:4; Ис. 43:10–11; Мф. 28:19).</div></div>
+        <div class="belief-card reveal reveal-delay-2"><div class="belief-num">03</div><div class="belief-text" data-i18n="b3">Иисус Христос — Бог. Вечный Сын Божий стал человеком, родившись от Девы по действию Святого Духа. Он жил без греха, совершал чудеса силой Святого Духа, умер на кресте за наши грехи, воскрес и вознёсся. Теперь Он восседает по правую руку Отца (Мф. 1:23; Деян. 2:22, 33; 1 Кор. 15:3; Евр. 1:3).</div></div>
+        <div class="belief-card reveal"><div class="belief-num">04</div><div class="belief-text" data-i18n="b4">Грехопадение. Бог создал человека добрым и праведным, по Своему образу. Человек свободно избрал грех, и это привело к физической смерти и духовному отделению от Бога (Быт. 1:26–27; 3:6; Рим. 5:12–19).</div></div>
+        <div class="belief-card reveal reveal-delay-1"><div class="belief-num">05</div><div class="belief-text" data-i18n="b5">Спасение. Бог освобождает от греха и духовной смерти благодаря жертве Иисуса Христа. Мы принимаем этот дар прощения по благодати, когда каемся, исповедуем Иисуса Господом и верим в Его смерть и воскресение. О спасении внутри нас свидетельствует Святой Дух, а в поступках оно проявляется в жизни, посвящённой Богу (Рим. 8:16; 10:9–10; Тит. 2:12).</div></div>
+        <div class="belief-card reveal reveal-delay-2"><div class="belief-num">06</div><div class="belief-text" data-i18n="b6">Крещение Святым Духом. Это обетование для всех верующих. Крещение Святым Духом происходит отдельно от спасения, после духовного возрождения. Оно даёт силу жить по вере и духовные дары для служения (Лк. 24:49; Деян. 1:4, 8; 2:4; 8:12–17; 1 Кор. 12:1–31).</div></div>
       </div>
       <div class="reveal" style="margin-top:4rem">
-        <div class="section-label" data-i18n="label_creed">Никейский символ веры</div>
-        <h2 class="section-title" data-i18n="creed_title">Единство <em>в вере</em></h2>
-        <p class="section-body" data-i18n="creed_intro">Мы принимаем Никейский символ веры как выражение нашего единства с исторической христианской верой.</p>
+        <div class="section-label" data-i18n="label_baptism">Водное крещение</div>
+        <h2 class="section-title"><span data-i18n="baptism_title">Новая жизнь</span> <em data-i18n="baptism_title_em">во Христе</em></h2>
+        <p class="section-body" data-i18n="baptism_intro">Водное крещение — сознательный шаг человека, который покаялся и родился свыше.</p>
         <div class="unity-quote" style="margin-top:2rem">
-          <blockquote data-i18n="unity_quote">«В главном — единство, во второстепенном — свобода, во всём — любовь»</blockquote>
+          <blockquote data-i18n="baptism_summary">В крещении человек свидетельствует, что оставляет прежнюю жизнь и начинает новую жизнь со Христом.</blockquote>
         </div>
         <div class="creed-articles">
-          <div class="creed-item" data-i18n="creed_1">Верую во единого Бога Отца Вседержителя, Творца неба и земли, всего видимого и невидимого.</div>
-          <div class="creed-item" data-i18n="creed_2">И во единого Господа Иисуса Христа, Сына Божия Единородного, рождённого от Отца прежде всех веков.</div>
-          <div class="creed-item" data-i18n="creed_3">Воплотившегося от Духа Святого и Марии Девы. Распятого за нас при Понтийском Пилате и страдавшего, и погребённого.</div>
-          <div class="creed-item" data-i18n="creed_4">И воскресшего в третий день по Писаниям. И восшедшего на небеса, и седящего одесную Отца.</div>
-          <div class="creed-item" data-i18n="creed_5">И паки грядущего со славою судить живых и мёртвых, Его же Царствию не будет конца.</div>
-          <div class="creed-item" data-i18n="creed_6">И в Духа Святого, Господа Животворящего, Которому вместе с Отцом и Сыном подобает поклонение и слава.</div>
+          <div class="creed-item" data-i18n="baptism_1">Крещение выражает решение оставить грех и служить Богу с чистой совестью (1 Пет. 3:21).</div>
+          <div class="creed-item" data-i18n="baptism_2">Крещение принимает человек, который родился свыше, покаялся и решил оставить сознательный грех (Деян. 2:38, 40–41).</div>
+          <div class="creed-item" data-i18n="baptism_3">Перед крещением человек проходит подготовку и знакомится со смыслом этого шага.</div>
+          <div class="creed-item" data-i18n="baptism_4">Человек принимает водное крещение в Иисуса Христа во имя Отца, Сына и Святого Духа (Мф. 28:18–20; Деян. 8:36–38; Деян. 22:16).</div>
+          <div class="creed-item" data-i18n="baptism_5">Крещение совершается полным погружением в воду (Мк. 1:9; Рим. 6:4).</div>
+          <div class="creed-item" data-i18n="baptism_6">Погружение и выход из воды выражают смерть для прежней жизни и начало новой жизни со Христом (Рим. 6:4).</div>
         </div>
       </div>
     </div>
@@ -104,12 +102,14 @@
   <div class="footer-inner">
     <div class="footer-brand">
       <h3>Brama do <em>Nieba</em></h3>
-      <p data-i18n="footer_desc">Церковь Бога в Польше. Познань.</p>
+      <p data-i18n="footer_desc">Kościół Boży w Polsce</p>
       <div style="margin-top:1.2rem;display:flex;gap:0.8rem;flex-wrap:wrap">
+        <div class="social-link">Instagram</div>
         <div class="social-link">YouTube</div>
         <div class="social-link">Facebook</div>
-        <div class="social-link">Instagram</div>
       </div>
+      <a class="footer-privacy-link" href="../privacy/index.html" data-page="../privacy/index.html" data-i18n="privacy_footer_link">Klauzula informacyjna</a>
+      <button type="button" class="footer-cookie-settings" data-cookie-settings data-i18n="youtube_consent_settings" aria-controls="cookie-notice" aria-expanded="false" hidden>Настройки cookies</button>
     </div>
     <div class="footer-col">
       <h4 data-i18n="footer_pages">Страницы</h4>
@@ -127,7 +127,7 @@
       <h4 data-i18n="footer_contact">Контакты</h4>
       <ul>
         <li><a>Poznań, ul. Eugeniusza Paukszty 1</a></li>
-        <li><a data-i18n="service_time">Воскресенье в 16:00</a></li>
+        <li><a data-i18n="footer_service_time">Воскресенье 16:00</a></li>
       </ul>
     </div>
   </div>

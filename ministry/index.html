@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Brama do Nieba — Kościół Boży w Polsce</title>
+<title data-i18n-title="nav_ministry">Brama do Nieba — Kościół Boży w Polsce</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -14,10 +14,10 @@
 
 <!-- NAV -->
 <nav id="main-nav">
-  <div class="main-nav-logo">
+  <a class="main-nav-logo" href="../index.html" data-page="../index.html">
     <img src="../assets/images/logo.svg" alt="" class="nav-logo-img">
     <div class="nav-logo">Brama do <span>Nieba</span></div>
-  </div>
+  </a>
   <ul class="nav-links">
     <li><a href="../index.html" data-page="../index.html" data-i18n="nav_home">Главная</a></li>
     <li><a href="../about/index.html" data-page="../about/index.html" data-i18n="nav_about">О нас</a></li>
@@ -33,6 +33,7 @@
       <button class="lang-btn" onclick="setLang('pl')">PL</button>
       <button class="lang-btn" onclick="setLang('uk')">UK</button>
       <button class="lang-btn" onclick="setLang('en')">EN</button>
+      <button class="lang-btn" onclick="setLang('be')" lang="be" aria-label="Беларуская">BE</button>
     </div>
     <div class="burger" id="burger" onclick="toggleMenu()">
       <span></span><span></span><span></span>
@@ -54,6 +55,7 @@
     <button class="lang-btn" onclick="setLang('pl')">PL</button>
     <button class="lang-btn" onclick="setLang('uk')">UK</button>
     <button class="lang-btn" onclick="setLang('en')">EN</button>
+    <button class="lang-btn" onclick="setLang('be')" lang="be" aria-label="Беларуская">BE</button>
   </div>
 </div>
 
@@ -68,126 +70,13 @@
 
       <!-- TABS -->
       <div class="ministry-tabs" role="tablist">
-        <button class="min-tab active" onclick="showMinTab('ministers', this)" data-i18n="tab_ministers">Наши служители</button>
-        <button class="min-tab" onclick="showMinTab('sundays', this)" data-i18n="tab_sundays">Воскресенья</button>
-        <button class="min-tab" onclick="showMinTab('departments', this)" data-i18n="tab_departments">Служения</button>
-        <button class="min-tab" onclick="showMinTab('community', this)" data-i18n="tab_community">Жизнь церкви</button>
-      </div>
-
-      <!-- MINISTERS -->
-      <div id="min-ministers" class="min-panel active">
-        <div class="section-label" data-i18n="label_ministers">Команда церкви</div>
-        <h2 class="section-title" data-i18n="ministers_title">Наши служители</h2>
-        <div class="ministers-grid">
-          <div class="minister-card">
-            <div class="minister-img"><img src="../assets/images/pastor.jpg" alt=""></div>
-            <div class="minister-info">
-              <div class="minister-role" data-i18n="role_pastor">Пастор</div>
-              <div class="minister-name" data-i18n="team_pastor">Володимир Горох</div>
-              <div class="minister-bio" data-i18n="pastor_short">Возглавляет церковь с любовью и видением.</div>
-            </div>
-          </div>
-          <div class="minister-card">
-            <div class="minister-img"><img src="../assets/images/stepan.jpg" alt=""></div>
-            <div class="minister-info">
-              <div class="minister-role" data-i18n="role_deacon">Диакон</div>
-              <div class="minister-name" data-i18n="deacon_name">Степан Сематьюк</div>
-              <div class="minister-bio" data-i18n="deacon_bio">Поддерживает жизнь общины в практическом служении и заботе.</div>
-            </div>
-          </div>
-          <div class="minister-card">
-            <div class="minister-img"><img src="../assets/images/stepan.jpg" alt=""></div>
-            <div class="minister-info">
-              <div class="minister-role" data-i18n="role_youth_leader">Молодёжный лидер</div>
-              <div class="minister-name" data-i18n="team_petya">Петя</div>
-            </div>
-          </div>
-          <div class="minister-card">
-            <div class="minister-img"><img src="../assets/images/pastor.jpg" alt=""></div>
-            <div class="minister-info">
-              <div class="minister-role" data-i18n="role_youth_leader">Молодёжный лидер</div>
-              <div class="minister-name" data-i18n="team_ilya">Илья</div>
-            </div>
-          </div>
-          <div class="minister-card">
-            <div class="minister-img"><img src="../assets/images/zakhar.jpg" alt=""></div>
-            <div class="minister-info">
-              <div class="minister-role" data-i18n="role_home_group_leader">Лидер домашней группы</div>
-              <div class="minister-name" data-i18n="team_zakhar">Захар Шабалин</div>
-            </div>
-          </div>
-          <div class="minister-card">
-            <div class="minister-img"><img src="../assets/images/stepan.jpg" alt=""></div>
-            <div class="minister-info">
-              <div class="minister-role" data-i18n="role_bible_study">Разбор Библии</div>
-              <div class="minister-name" data-i18n="team_petya">Петя</div>
-            </div>
-          </div>
-          <div class="minister-card">
-            <div class="minister-img"><img src="../assets/images/karina.jpg" alt=""></div>
-            <div class="minister-info">
-              <div class="minister-role" data-i18n="dept_tag_media">Медиа</div>
-              <div class="minister-name" data-i18n="team_media">Алина</div>
-            </div>
-          </div>
-          <div class="minister-card">
-            <div class="minister-img"><img src="../assets/images/karina.jpg" alt=""></div>
-            <div class="minister-info">
-              <div class="minister-role" data-i18n="role_children">Детское служение</div>
-              <div class="minister-name" data-i18n="children_name">Карина</div>
-              <div class="minister-bio" data-i18n="children_bio">Ведёт детей к живому познанию Бога через игру и Слово.</div>
-            </div>
-          </div>
-        </div>
-        <section class="home-groups" aria-labelledby="home-groups-title">
-          <h3 id="home-groups-title" class="section-title" data-i18n="role_home_groups">Домашняя группа</h3>
-          <div class="ministers-grid">
-            <div class="minister-card">
-              <div class="minister-img"><img src="../assets/images/zakhar.jpg" alt=""></div>
-              <div class="minister-info">
-                <div class="minister-name" data-i18n="home_group_zakhar">Домашняя группа Захара</div>
-              </div>
-            </div>
-            <div class="minister-card">
-              <div class="minister-img"><img src="../assets/images/stepan.jpg" alt=""></div>
-              <div class="minister-info">
-                <div class="minister-name" data-i18n="home_group_roma">Домашняя группа Ромы</div>
-              </div>
-            </div>
-            <div class="minister-card">
-              <div class="minister-img"><img src="../assets/images/pastor.jpg" alt=""></div>
-              <div class="minister-info">
-                <div class="minister-name" data-i18n="home_group_aleksey">Домашняя группа Алексея</div>
-              </div>
-            </div>
-            <div class="minister-card">
-              <div class="minister-img"><img src="../assets/images/karina.jpg" alt=""></div>
-              <div class="minister-info">
-                <div class="minister-name" data-i18n="home_group_masha">Домашняя группа Маши</div>
-              </div>
-            </div>
-          </div>
-        </section>
-      </div>
-
-      <!-- SUNDAYS -->
-      <div id="min-sundays" class="min-panel">
-        <div class="section-label" data-i18n="tab_sundays">Наши воскресенья</div>
-        <h2 class="section-title" data-i18n="sundays_title">Каждое воскресенье — <em>особенное</em></h2>
-        <p class="section-body" data-i18n="sundays_text">Церковь — это место, куда можно прийти пораньше, выпить кофе, поговорить с друзьями, а затем участвовать в богослужении, где мы поклоняемся Богу, молимся друг за друга и слышим вдохновляющее слово.</p>
-        <div class="feature-cards" style="margin-top:2.5rem">
-          <div class="feature-card"><div class="feature-icon">☕</div><h4 data-i18n="sun_coffee">Кофе и общение</h4><p data-i18n="sun_coffee_text">Приходите пораньше — с кофе и добрым разговором начинается воскресенье.</p></div>
-          <div class="feature-card"><div class="feature-icon">🎵</div><h4 data-i18n="sun_worship">Поклонение</h4><p data-i18n="sun_worship_text">Живая музыка и искреннее поклонение — сердце каждого воскресенья.</p></div>
-          <div class="feature-card"><div class="feature-icon">📖</div><h4 data-i18n="sun_word">Слово</h4><p data-i18n="sun_word_text">Вдохновляющая проповедь, которая меняет жизнь и формирует характер.</p></div>
-          <div class="feature-card"><div class="feature-icon">🙏</div><h4 data-i18n="sun_prayer">Молитва</h4><p data-i18n="sun_prayer_text">Мы молимся друг за друга — потому что в единстве сила.</p></div>
-        </div>
+        <button id="departments-tab" class="min-tab active" onclick="showMinTab('departments', this)" data-i18n="tab_departments">Служения</button>
+        <button id="ministers-tab" class="min-tab" onclick="showMinTab('ministers', this)" data-i18n="tab_ministers">Наши служители</button>
+        <button id="community-tab" class="min-tab" onclick="showMinTab('community', this)" data-i18n="tab_community">Жизнь церкви</button>
       </div>
 
       <!-- DEPARTMENTS -->
-      <div id="min-departments" class="min-panel">
-        <div class="section-label" data-i18n="tab_departments">Служения</div>
-        <h2 class="section-title" data-i18n="dept_title">Отделы <em>церкви</em></h2>
-        <p class="section-body" data-i18n="dept_intro">Каждое служение — это особый призыв. Здесь каждый человек может найти своё место и раскрыть данные Богом таланты.</p>
+      <div id="min-departments" class="min-panel active">
 
         <div class="dept-grid">
 
@@ -195,8 +84,9 @@
             <div class="dept-img"><img src="../assets/images/vos.jpg" alt=""></div>
             <div class="dept-body">
               <div class="dept-tag" data-i18n="dept_tag_sunday">Богослужение</div>
-              <h3 class="dept-name" data-i18n="dept_sunday_name">Воскресное служение</h3>
+              <h3 id="department-sunday-name" class="dept-name" data-i18n="dept_sunday_name">Воскресное служение</h3>
               <p class="dept-desc" data-i18n="dept_sunday_desc">Сердце церкви — воскресное богослужение. Мы собираемся вместе для поклонения, молитвы и слышания Слова Божьего. Каждое воскресенье — особая встреча с живым Богом.</p>
+              <a class="btn-ghost dept-details-link" href="departments/sunday/index.html" data-page="departments/sunday/index.html" id="department-sunday-details" aria-labelledby="department-sunday-details department-sunday-name" data-i18n="department_more">Узнать больше</a>
             </div>
           </div>
 
@@ -204,8 +94,9 @@
             <div class="dept-img"><img src="../assets/images/dom.png" alt=""></div>
             <div class="dept-body">
               <div class="dept-tag" data-i18n="dept_tag_hg">Общение</div>
-              <h3 class="dept-name" data-i18n="dept_hg_name">Домашние группы</h3>
-              <p class="dept-desc" data-i18n="dept_hg_desc">Настоящие отношения строятся в малых группах. Домашние группы — это пространство честности, молитвы и поддержки. Здесь не нужно притворяться — здесь принимают такими, какие вы есть.</p>
+              <h3 id="department-hg-name" class="dept-name" data-i18n="dept_hg_name">Домашние группы</h3>
+              <p class="dept-desc" data-i18n="dept_hg_desc">Домашние группы — основа здоровой церкви. Здесь можно быть собой, делиться тем, что у нас на душе, молиться и поддерживать друг друга.</p>
+              <a class="btn-ghost dept-details-link" href="departments/hg/index.html" data-page="departments/hg/index.html" id="department-hg-details" aria-labelledby="department-hg-details department-hg-name" data-i18n="department_more">Узнать больше</a>
             </div>
           </div>
 
@@ -213,8 +104,9 @@
             <div class="dept-img"><img src="../assets/images/of1.png" alt=""></div>
             <div class="dept-body">
               <div class="dept-tag" data-i18n="dept_tag_bible">Общение</div>
-              <h3 class="dept-name" data-i18n="dept_bible_name">Разбор Библии</h3>
+              <h3 id="department-bible-name" class="dept-name" data-i18n="dept_bible_name">Разбор Библии</h3>
               <p class="dept-desc" data-i18n="dept_bible_desc">Мы собираемся, чтобы вместе изучать Слово Божье. Разбор Библии — это место, где Писание оживает и говорит в конкретную жизнь каждого участника.</p>
+              <a class="btn-ghost dept-details-link" href="departments/bible/index.html" data-page="departments/bible/index.html" id="department-bible-details" aria-labelledby="department-bible-details department-bible-name" data-i18n="department_more">Узнать больше</a>
             </div>
           </div>
 
@@ -222,8 +114,9 @@
             <div class="dept-img"><img src="../assets/images/mol.JPG" alt=""></div>
             <div class="dept-body">
               <div class="dept-tag" data-i18n="dept_tag_prayer">Молитва</div>
-              <h3 class="dept-name" data-i18n="dept_prayer_name">Молитвенное служение</h3>
-              <p class="dept-desc" data-i18n="dept_prayer_desc">Молитва — фундамент всего, что мы делаем. Молитвенное служение объединяет людей, которые верят в силу разговора с Богом. Мы молимся за церковь, за город, за каждую жизнь.</p>
+              <h3 id="department-prayer-name" class="dept-name" data-i18n="dept_prayer_name">Молитвенное служение</h3>
+              <p class="dept-desc" data-i18n="dept_prayer_desc">Мы молимся о разных нуждах, в том числе об исцелении и освобождении, а также о духовном влиянии церкви в окружающем её мире.</p>
+              <a class="btn-ghost dept-details-link" href="departments/prayer/index.html" data-page="departments/prayer/index.html" id="department-prayer-details" aria-labelledby="department-prayer-details department-prayer-name" data-i18n="department_more">Узнать больше</a>
             </div>
           </div>
 
@@ -231,17 +124,19 @@
             <div class="dept-img"><img src="../assets/images/of1.png" alt=""></div>
             <div class="dept-body">
               <div class="dept-tag" data-i18n="dept_tag_youth">Молодёжь</div>
-              <h3 class="dept-name" data-i18n="dept_youth_name">Молодёжное служение</h3>
-              <p class="dept-desc" data-i18n="dept_youth_desc">Молодое поколение — это не будущее церкви, это её настоящее. Мы создаём пространство, где молодые люди могут встретить Бога, найти друзей и раскрыть своё призвание.</p>
+              <h3 id="department-youth-name" class="dept-name" data-i18n="dept_youth_name">Молодёжное служение</h3>
+              <p class="dept-desc" data-i18n="dept_youth_desc">На молодёжных встречах мы знакомимся, обсуждаем вопросы о Боге и говорим о том, как жить по вере в учёбе, семье и дружбе. Здесь можно найти друзей и попробовать себя в служении.</p>
+              <a class="btn-ghost dept-details-link" href="departments/youth/index.html" data-page="departments/youth/index.html" id="department-youth-details" aria-labelledby="department-youth-details department-youth-name" data-i18n="department_more">Узнать больше</a>
             </div>
           </div>
 
           <div class="dept-card">
             <div class="dept-img"><img src="../assets/images/pop.JPG" alt=""></div>
             <div class="dept-body">
-              <div class="dept-tag" data-i18n="dept_tag_pop">Молитва</div>
-              <h3 class="dept-name" data-i18n="dept_youth_pop">Душепопечение</h3>
-              <p class="dept-desc" data-i18n="dept_youth_desc">Молодое поколение — это не будущее церкви, это её настоящее. Мы создаём пространство, где молодые люди могут встретить Бога, найти друзей и раскрыть своё призвание.</p>
+              <div class="dept-tag" data-i18n="department_care_tag">Поддержка</div>
+              <h3 id="department-care-name" class="dept-name" data-i18n="department_care_name">Душепопечение</h3>
+              <p class="dept-desc" data-i18n="department_care_desc">Здесь можно поговорить наедине о том, что тебя волнует, помолиться вместе и получить духовную поддержку.</p>
+              <a class="btn-ghost dept-details-link" href="departments/care/index.html" data-page="departments/care/index.html" id="department-care-details" aria-labelledby="department-care-details department-care-name" data-i18n="department_more">Узнать больше</a>
             </div>
           </div>
 
@@ -249,8 +144,9 @@
             <div class="dept-img"><img src="../assets/images/wom.JPG" alt=""></div>
             <div class="dept-body">
               <div class="dept-tag" data-i18n="dept_tag_women">Общение</div>
-              <h3 class="dept-name" data-i18n="dept_women_name">Женское служение</h3>
-              <p class="dept-desc" data-i18n="dept_women_desc">Место, где женщины могут расти духовно, поддерживать друг друга и вместе познавать Бога. Встречи, молитва, изучение Слова — для каждой женщины в нашей общине.</p>
+              <h3 id="department-women-name" class="dept-name" data-i18n="dept_women_name">Женские встречи</h3>
+              <p class="dept-desc" data-i18n="dept_women_desc">На женских встречах мы читаем Библию и обсуждаем, как прочитанное связано с нашей жизнью. Делимся тем, что нас радует или волнует, и молимся друг за друга.</p>
+              <a class="btn-ghost dept-details-link" href="departments/women/index.html" data-page="departments/women/index.html" id="department-women-details" aria-labelledby="department-women-details department-women-name" data-i18n="department_more">Узнать больше</a>
             </div>
           </div>
 
@@ -258,72 +154,277 @@
             <div class="dept-img"><img src="../assets/images/det.PNG" alt=""></div>
             <div class="dept-body">
               <div class="dept-tag" data-i18n="dept_tag_children">Дети</div>
-              <h3 class="dept-name" data-i18n="dept_children_name">Детское служение</h3>
-              <p class="dept-desc" data-i18n="dept_children_desc">Каждый ребёнок — это особенный дар от Бога. Детское служение создаёт безопасное и радостное пространство, где дети познают Бога через игру, творчество и Слово.</p>
+              <h3 id="department-children-name" class="dept-name" data-i18n="dept_children_name">Воскресная школа</h3>
+              <p class="dept-desc" data-i18n="dept_children_desc">На детских встречах мы рассказываем об Иисусе, читаем и обсуждаем библейские истории. Дети задают вопросы, участвуют в спортивных играх, собирают пазлы и строят из конструктора.</p>
+              <a class="btn-ghost dept-details-link" href="departments/children/index.html" data-page="departments/children/index.html" id="department-children-details" aria-labelledby="department-children-details department-children-name" data-i18n="department_more">Узнать больше</a>
             </div>
           </div>
 
           <div class="dept-card">
             <div class="dept-img"><img src="../assets/images/fam.jpeg" alt=""></div>
             <div class="dept-body">
-              <div class="dept-tag" data-i18n="dept_tag_fa,">Семьи</div>
-              <h3 class="dept-name" data-i18n="dept_fam_name">Семейное служение</h3>
-              <p class="dept-desc" data-i18n="dept_children_desc">Каждый ребёнок — это особенный дар от Бога. Детское служение создаёт безопасное и радостное пространство, где дети познают Бога через игру, творчество и Слово.</p>
+              <div class="dept-tag" data-i18n="department_family_tag">Семьи</div>
+              <h3 id="department-family-name" class="dept-name" data-i18n="department_family_name">Семейные встречи</h3>
+              <p class="dept-desc" data-i18n="department_family_desc">На семейной встрече мы говорим о жизни в браке. Делимся опытом и поддерживаем друг друга на разных этапах семейной жизни.</p>
+              <a class="btn-ghost dept-details-link" href="departments/family/index.html" data-page="departments/family/index.html" id="department-family-details" aria-labelledby="department-family-details department-family-name" data-i18n="department_more">Узнать больше</a>
             </div>
           </div>
 
           <div class="dept-card">
-            <div class="dept-img"><img src="../assets/images/zol.JPG" alt=""></div>
+            <div class="dept-img"><img src="../assets/images/evan.PNG" alt=""></div>
             <div class="dept-body">
-              <div class="dept-tag" data-i18n="dept_tag_senior">Старшее поколение</div>
-              <h3 class="dept-name" data-i18n="dept_senior_name">Золотой век</h3>
-              <p class="dept-desc" data-i18n="dept_senior_desc">Служение для зрелых членов общины. Мудрость, опыт и глубина веры — это бесценное сокровище. Золотой век — место общения, поддержки и совместного роста для старшего поколения.</p>
+              <div class="dept-tag" data-i18n="comm_tag_evang">Евангелизация</div>
+              <h3 id="department-evangelism-name" class="dept-name" data-i18n="comm_evang_name">Евангелизация</h3>
+              <p class="dept-desc" data-i18n="comm_evang_desc">Мы встречаемся с людьми на улицах, в парках и других общественных местах Познани, чтобы рассказывать об Иисусе Христе, отвечать на вопросы о вере и делиться надеждой Евангелия.</p>
+              <a class="btn-ghost dept-details-link" href="departments/evangelism/index.html" data-page="departments/evangelism/index.html" id="department-evangelism-details" aria-labelledby="department-evangelism-details department-evangelism-name" data-i18n="department_more">Узнать больше</a>
             </div>
           </div>
-
-          <div class="dept-card">
-            <div class="dept-img"><img src="../assets/images/of1.png" alt=""></div>
-            <div class="dept-body">
-              <div class="dept-tag" data-i18n="dept_tag_food">Помощь</div>
-              <h3 class="dept-name" data-i18n="dept_food_name">Bank Żywności</h3>
-              <p class="dept-desc" data-i18n="dept_food_desc">Мы верим в практическую любовь. Bank Żywności — это служение помощи нуждающимся: продукты, поддержка, присутствие рядом. Потому что вера без дел мертва.</p>
-            </div>
-          </div>
-
-          <div class="dept-card">
-            <div class="dept-img"><img src="../assets/images/of1.png" alt=""></div>
-            <div class="dept-body">
-              <div class="dept-tag" data-i18n="dept_tag_media">Медиа</div>
-              <h3 class="dept-name" data-i18n="dept_media_name">Медиаслужение</h3>
-              <p class="dept-desc" data-i18n="dept_media_desc">В цифровом мире важно звучать. Медиаслужение отвечает за трансляции, фото, видео, социальные сети и сайт. Мы несём послание церкви туда, где живут люди — в онлайн.</p>
-            </div>
-          </div>
-
         </div>
+      </div>
+
+      <!-- MINISTERS -->
+      <div id="min-ministers" class="min-panel">
+        <div class="section-label" data-i18n="label_ministers">Команда церкви</div>
+        <h2 class="section-title" data-i18n="ministers_title">Наши служители</h2>
+        <div class="ministers-grid">
+          <div class="minister-card">
+            <div class="minister-img"><img src="../assets/images/pastor.jpg" alt=""></div>
+            <div class="minister-info">
+              <div class="minister-role" data-i18n="role_pastor">Пастор</div>
+              <div class="minister-name" data-i18n="team_pastor" id="minister-volodymyr-about-1-team_pastor-name">Володимир Горох</div>
+              <div class="minister-bio" data-i18n="pastor_short">Возглавляет церковь с любовью и видением.</div>
+              <a class="btn-ghost minister-more" href="people/volodymyr/index.html" data-page="people/volodymyr/index.html" id="minister-volodymyr-about-1-team_pastor" aria-labelledby="minister-volodymyr-about-1-team_pastor minister-volodymyr-about-1-team_pastor-name" data-i18n="profile_more">Обо мне</a>
+            </div>
+          </div>
+          <div class="minister-card">
+            <div class="minister-img"><img src="../assets/images/stepan.jpg" alt=""></div>
+            <div class="minister-info">
+              <div class="minister-role" data-i18n="role_deacon">Диакон</div>
+              <div class="minister-name" data-i18n="deacon_name" id="minister-stepan-about-1-deacon_name-name">Степан Сематьюк</div>
+              <div class="minister-bio" data-i18n="deacon_bio">Поддерживает жизнь общины в практическом служении и заботе.</div>
+              <a class="btn-ghost minister-more" href="people/stepan/index.html" data-page="people/stepan/index.html" id="minister-stepan-about-1-deacon_name" aria-labelledby="minister-stepan-about-1-deacon_name minister-stepan-about-1-deacon_name-name" data-i18n="profile_more">Обо мне</a>
+            </div>
+          </div>
+          <div class="minister-card">
+            <div class="minister-img minister-placeholder" aria-hidden="true">ПК</div>
+            <div class="minister-info">
+              <div class="minister-role" data-i18n="role_youth_leader">Молодёжный лидер</div>
+              <div class="minister-role" data-i18n="role_bible_study">Разбор Библии</div>
+              <div class="minister-name" data-i18n="team_petya" id="minister-petya-about-1-team_petya-name">Пётр Кошелык</div>
+              <a class="btn-ghost minister-more" href="people/petya/index.html" data-page="people/petya/index.html" id="minister-petya-about-1-team_petya" aria-labelledby="minister-petya-about-1-team_petya minister-petya-about-1-team_petya-name" data-i18n="profile_more">Обо мне</a>
+            </div>
+          </div>
+          <div class="minister-card">
+            <div class="minister-img minister-placeholder" aria-hidden="true">ИП</div>
+            <div class="minister-info">
+              <div class="minister-role" data-i18n="role_youth_leader">Молодёжный лидер</div>
+              <div class="minister-name" data-i18n="team_ilya" id="minister-ilya-about-1-team_ilya-name">Илья Павловский</div>
+              <a class="btn-ghost minister-more" href="people/ilya/index.html" data-page="people/ilya/index.html" id="minister-ilya-about-1-team_ilya" aria-labelledby="minister-ilya-about-1-team_ilya minister-ilya-about-1-team_ilya-name" data-i18n="profile_more">Обо мне</a>
+            </div>
+          </div>
+          <div class="minister-card">
+            <div class="minister-img"><img src="../assets/images/zakhar.jpg" alt=""></div>
+            <div class="minister-info">
+              <div class="minister-role" data-i18n="role_home_group_leader">Лидер домашней группы</div>
+              <div class="minister-name" data-i18n="team_zakhar" id="minister-zakhar-about-1-team_zakhar-name">Захар Шабалин</div>
+              <a class="btn-ghost minister-more" href="people/zakhar/index.html" data-page="people/zakhar/index.html" id="minister-zakhar-about-1-team_zakhar" aria-labelledby="minister-zakhar-about-1-team_zakhar minister-zakhar-about-1-team_zakhar-name" data-i18n="profile_more">Обо мне</a>
+            </div>
+          </div>
+          <div class="minister-card">
+            <div class="minister-img minister-placeholder" aria-hidden="true">А</div>
+            <div class="minister-info">
+              <div class="minister-role" data-i18n="role_media_leader">Лидер медиа</div>
+              <div class="minister-name" data-i18n="team_media" id="minister-alina-about-1-team_media-name">Алина</div>
+              <a class="btn-ghost minister-more" href="people/alina/index.html" data-page="people/alina/index.html" id="minister-alina-about-1-team_media" aria-labelledby="minister-alina-about-1-team_media minister-alina-about-1-team_media-name" data-i18n="profile_more">Обо мне</a>
+            </div>
+          </div>
+          <div class="minister-card">
+            <div class="minister-img"><img src="../assets/images/karina.jpg" alt=""></div>
+            <div class="minister-info">
+              <div class="minister-role" data-i18n="role_children">Воскресная школа</div>
+              <div class="minister-name" data-i18n="children_name" id="minister-karina-about-1-children_name-name">Карина</div>
+              <div class="minister-bio" data-i18n="children_bio">Ведёт детей к живому познанию Бога через игру и Слово.</div>
+              <a class="btn-ghost minister-more" href="people/karina/index.html" data-page="people/karina/index.html" id="minister-karina-about-1-children_name" aria-labelledby="minister-karina-about-1-children_name minister-karina-about-1-children_name-name" data-i18n="profile_more">Обо мне</a>
+            </div>
+          </div>
+          <div class="minister-card">
+            <div class="minister-img minister-placeholder" aria-hidden="true">РШ</div>
+            <div class="minister-info">
+              <div class="minister-role" data-i18n="role_home_group_leader">Лидер домашней группы</div>
+              <div class="minister-name" id="roster-roma-name" data-i18n="roster_roma">Рома Шевчук</div>
+              <a class="btn-ghost minister-more" href="people/roma/index.html" id="roster-roma-about" aria-labelledby="roster-roma-about roster-roma-name" data-i18n="profile_more">Обо мне</a>
+            </div>
+          </div>
+          <div class="minister-card">
+            <div class="minister-img minister-placeholder" aria-hidden="true">АТ</div>
+            <div class="minister-info">
+              <div class="minister-role" data-i18n="role_home_group_leader">Лидер домашней группы</div>
+              <div class="minister-name" id="roster-aleksey-name" data-i18n="roster_aleksey">Алексей таксист</div>
+              <a class="btn-ghost minister-more" href="people/aleksey/index.html" id="roster-aleksey-about" aria-labelledby="roster-aleksey-about roster-aleksey-name" data-i18n="profile_more">Обо мне</a>
+            </div>
+          </div>
+          <div class="minister-card">
+            <div class="minister-img minister-placeholder" aria-hidden="true">М</div>
+            <div class="minister-info">
+              <div class="minister-role" data-i18n="role_home_group_leader">Лидер домашней группы</div>
+              <div class="minister-name" id="roster-masha-name" data-i18n="roster_maria">Мария</div>
+              <a class="btn-ghost minister-more" href="people/masha/index.html" id="roster-masha-about" aria-labelledby="roster-masha-about roster-masha-name" data-i18n="profile_more">Обо мне</a>
+            </div>
+          </div>
+          <div class="minister-card">
+            <div class="minister-img minister-placeholder" aria-hidden="true">МШ</div>
+            <div class="minister-info">
+              <div class="minister-role" data-i18n="roster_worship">Группа прославления</div>
+              <div class="minister-name" id="roster-mila-shabalina-name">Мила Шабалина</div>
+              <a class="btn-ghost minister-more" href="people/mila-shabalina/index.html" id="roster-mila-shabalina-about" aria-labelledby="roster-mila-shabalina-about roster-mila-shabalina-name" data-i18n="profile_more">Обо мне</a>
+            </div>
+          </div>
+          <div class="minister-card">
+            <div class="minister-img minister-placeholder" aria-hidden="true">ДК</div>
+            <div class="minister-info">
+              <div class="minister-role" data-i18n="roster_accounting">Бухгалтерский учёт</div>
+              <div class="minister-name" id="roster-diana-koshelik-name">Диана Кошелик</div>
+              <a class="btn-ghost minister-more" href="people/diana-koshelik/index.html" id="roster-diana-koshelik-about" aria-labelledby="roster-diana-koshelik-about roster-diana-koshelik-name" data-i18n="profile_more">Обо мне</a>
+            </div>
+          </div>
+          <div class="minister-card">
+            <div class="minister-img minister-placeholder" aria-hidden="true">ДТ</div>
+            <div class="minister-info">
+              <div class="minister-role" data-i18n="roster_welcome">Группа приветствия</div>
+              <div class="minister-name" id="roster-diana-troshina-name">Диана Трошина</div>
+              <a class="btn-ghost minister-more" href="people/diana-troshina/index.html" id="roster-diana-troshina-about" aria-labelledby="roster-diana-troshina-about roster-diana-troshina-name" data-i18n="profile_more">Обо мне</a>
+            </div>
+          </div>
+          <div class="minister-card">
+            <div class="minister-img minister-placeholder" aria-hidden="true">ДМ</div>
+            <div class="minister-info">
+              <div class="minister-role" data-i18n="roster_events">Команда организации мероприятий</div>
+              <div class="minister-name" id="roster-diana-medyuk-name">Диана Медюк</div>
+              <a class="btn-ghost minister-more" href="people/diana-medyuk/index.html" id="roster-diana-medyuk-about" aria-labelledby="roster-diana-medyuk-about roster-diana-medyuk-name" data-i18n="profile_more">Обо мне</a>
+            </div>
+          </div>
+          <div class="minister-card">
+            <div class="minister-img minister-placeholder" aria-hidden="true">СП</div>
+            <div class="minister-info">
+              <div class="minister-role" data-i18n="dept_tag_media">Медиа</div>
+              <div class="minister-name" id="roster-sasha-poshchuk-name">Саша Пощук</div>
+              <a class="btn-ghost minister-more" href="people/sasha-poshchuk/index.html" id="roster-sasha-poshchuk-about" aria-labelledby="roster-sasha-poshchuk-about roster-sasha-poshchuk-name" data-i18n="profile_more">Обо мне</a>
+            </div>
+          </div>
+          <div class="minister-card">
+            <div class="minister-img minister-placeholder" aria-hidden="true">ДТ</div>
+            <div class="minister-info">
+              <div class="minister-role" data-i18n="roster_sound">Звукорежиссёр</div>
+              <div class="minister-name" id="roster-dmitry-tribushny-name">Дмитрий Трибушный</div>
+              <a class="btn-ghost minister-more" href="people/dmitry-tribushny/index.html" id="roster-dmitry-tribushny-about" aria-labelledby="roster-dmitry-tribushny-about roster-dmitry-tribushny-name" data-i18n="profile_more">Обо мне</a>
+            </div>
+          </div>
+          <div class="minister-card">
+            <div class="minister-img minister-placeholder" aria-hidden="true">ВТ</div>
+            <div class="minister-info">
+              <div class="minister-role" data-i18n="roster_admin">Администратор церкви</div>
+              <div class="minister-name" id="roster-viktoria-tribushnaya-name">Виктория Трибушная</div>
+              <a class="btn-ghost minister-more" href="people/viktoria-tribushnaya/index.html" id="roster-viktoria-tribushnaya-about" aria-labelledby="roster-viktoria-tribushnaya-about roster-viktoria-tribushnaya-name" data-i18n="profile_more">Обо мне</a>
+            </div>
+          </div>
+          <div class="minister-card">
+            <div class="minister-img minister-placeholder" aria-hidden="true">КЛ</div>
+            <div class="minister-info">
+              <div class="minister-role" data-i18n="roster_help">Служение помощи</div>
+              <div class="minister-name" id="roster-kristina-linyuk-name">Кристина Линюк</div>
+              <a class="btn-ghost minister-more" href="people/kristina-linyuk/index.html" id="roster-kristina-linyuk-about" aria-labelledby="roster-kristina-linyuk-about roster-kristina-linyuk-name" data-i18n="profile_more">Обо мне</a>
+            </div>
+          </div>
+          <div class="minister-card">
+            <div class="minister-img minister-placeholder" aria-hidden="true">РЛ</div>
+            <div class="minister-info">
+              <div class="minister-role" data-i18n="roster_finance">Финансовый учёт</div>
+              <div class="minister-name" id="roster-roman-linyuk-name">Роман Линюк</div>
+              <a class="btn-ghost minister-more" href="people/roman-linyuk/index.html" id="roster-roman-linyuk-about" aria-labelledby="roster-roman-linyuk-about roster-roman-linyuk-name" data-i18n="profile_more">Обо мне</a>
+            </div>
+          </div>
+          <div class="minister-card">
+            <div class="minister-img minister-placeholder" aria-hidden="true">ИУ</div>
+            <div class="minister-info">
+              <div class="minister-role" data-i18n="roster_alpha">Альфа-курсы</div>
+              <div class="minister-name" id="roster-ivan-ushkvarok-name">Иван Ушкварок</div>
+              <a class="btn-ghost minister-more" href="people/ivan-ushkvarok/index.html" id="roster-ivan-ushkvarok-about" aria-labelledby="roster-ivan-ushkvarok-about roster-ivan-ushkvarok-name" data-i18n="profile_more">Обо мне</a>
+            </div>
+          </div>
+          <div class="minister-card">
+            <div class="minister-img minister-placeholder" aria-hidden="true">АП</div>
+            <div class="minister-info">
+              <div class="minister-role" data-i18n="dept_hg_name">Домашние группы</div>
+              <div class="minister-name" id="roster-anastasia-polusytok-name">Анастасия Полусыток</div>
+              <a class="btn-ghost minister-more" href="people/anastasia-polusytok/index.html" id="roster-anastasia-polusytok-about" aria-labelledby="roster-anastasia-polusytok-about roster-anastasia-polusytok-name" data-i18n="profile_more">Обо мне</a>
+            </div>
+          </div>
+          <div class="minister-card">
+            <div class="minister-img minister-placeholder" aria-hidden="true">БХ</div>
+            <div class="minister-info">
+              <div class="minister-role" data-i18n="roster_order">Группа порядка</div>
+              <div class="minister-name" id="roster-bogdan-khapko-name">Богдан Хапко</div>
+              <a class="btn-ghost minister-more" href="people/bogdan-khapko/index.html" id="roster-bogdan-khapko-about" aria-labelledby="roster-bogdan-khapko-about roster-bogdan-khapko-name" data-i18n="profile_more">Обо мне</a>
+            </div>
+          </div>
+          <div class="minister-card">
+            <div class="minister-img minister-placeholder" aria-hidden="true">ВЩ</div>
+            <div class="minister-info">
+              <div class="minister-role" data-i18n="roster_deacon">Диаконское служение</div>
+              <div class="minister-name" id="roster-vladimir-shcherbina-name">Владимир Щербина</div>
+              <a class="btn-ghost minister-more" href="people/vladimir-shcherbina/index.html" id="roster-vladimir-shcherbina-about" aria-labelledby="roster-vladimir-shcherbina-about roster-vladimir-shcherbina-name" data-i18n="profile_more">Обо мне</a>
+            </div>
+          </div>
+        </div>
+        <section class="home-groups" aria-labelledby="home-groups-title">
+          <h3 id="home-groups-title" class="section-title" data-i18n="role_home_groups">Домашняя группа</h3>
+          <a class="btn-ghost group-finder-link" href="departments/hg/index.html" data-page="departments/hg/index.html" data-i18n="group_finder_title">Найти мою домашнюю группу</a>
+          <div class="ministers-grid">
+            <div class="minister-card">
+              <div class="minister-img"><img src="../assets/images/zakhar.jpg" alt=""></div>
+              <div class="minister-info">
+                <div class="minister-name" data-i18n="home_group_zakhar" id="minister-zakhar-about-1-home_group_zakhar-name">Домашняя группа Захара</div>
+                <a class="btn-ghost minister-more" href="people/zakhar/index.html" data-page="people/zakhar/index.html" id="minister-zakhar-about-1-home_group_zakhar" aria-labelledby="minister-zakhar-about-1-home_group_zakhar minister-zakhar-about-1-home_group_zakhar-name" data-i18n="profile_more">Обо мне</a>
+              </div>
+            </div>
+            <div class="minister-card">
+              <div class="minister-img minister-placeholder" aria-hidden="true">РШ</div>
+              <div class="minister-info">
+                <div class="minister-name" data-i18n="home_group_roma" id="minister-roma-about-1-home_group_roma-name">Домашняя группа Ромы</div>
+                <a class="btn-ghost minister-more" href="people/roma/index.html" data-page="people/roma/index.html" id="minister-roma-about-1-home_group_roma" aria-labelledby="minister-roma-about-1-home_group_roma minister-roma-about-1-home_group_roma-name" data-i18n="profile_more">Обо мне</a>
+              </div>
+            </div>
+            <div class="minister-card">
+              <div class="minister-img minister-placeholder" aria-hidden="true">А</div>
+              <div class="minister-info">
+                <div class="minister-name" data-i18n="home_group_aleksey" id="minister-aleksey-about-1-home_group_aleksey-name">Домашняя группа Алексея и Анастасии</div>
+                <a class="btn-ghost minister-more" href="people/aleksey/index.html" data-page="people/aleksey/index.html" id="minister-aleksey-about-1-home_group_aleksey" aria-labelledby="minister-aleksey-about-1-home_group_aleksey minister-aleksey-about-1-home_group_aleksey-name" data-i18n="profile_more">Обо мне</a>
+              </div>
+            </div>
+            <div class="minister-card">
+              <div class="minister-img minister-placeholder" aria-hidden="true">М</div>
+              <div class="minister-info">
+                <div class="minister-name" data-i18n="home_group_masha" id="minister-masha-about-1-home_group_masha-name">Домашняя группа Марии</div>
+                <a class="btn-ghost minister-more" href="people/masha/index.html" data-page="people/masha/index.html" id="minister-masha-about-1-home_group_masha" aria-labelledby="minister-masha-about-1-home_group_masha minister-masha-about-1-home_group_masha-name" data-i18n="profile_more">Обо мне</a>
+              </div>
+            </div>
+          </div>
+        </section>
       </div>
 
       <!-- COMMUNITY -->
       <div id="min-community" class="min-panel">
         <div class="section-label" data-i18n="tab_community">Общецерковные активности</div>
         <h2 class="section-title" data-i18n="comm_title">Общецерковные <em>мероприятия</em></h2>
-        <p class="section-body" data-i18n="comm_text">Церковь — это не только воскресные служения, но и общение в течение недели. Мы регулярно собираемся вместе, проводим совместные мероприятия, направленные на сплочение, поддержку и развитие общей жизни</p>
+        <p class="section-body" data-i18n="comm_text">В течение недели и по особым поводам мы собираемся всей церковью. Вместе готовимся к крещению, проходим Альфа-курс, устраиваем вечера прославления и выезды, а также заботимся о помещении, где встречаемся.</p>
 
         <div class="dept-grid" style="margin-top:2.5rem">
-
-          <div class="dept-card">
-            <div class="dept-img"><img src="../assets/images/evan.PNG" alt=""></div>
-            <div class="dept-body">
-              <div class="dept-tag" data-i18n="comm_tag_evang">Евангелизация</div>
-              <h3 class="dept-name" data-i18n="comm_evang_name">Евангелизация</h3>
-              <p class="dept-desc" data-i18n="comm_evang_desc">Благая весть — это не только для тех, кто уже внутри. Мы выходим на улицы, в парки и общественные места, чтобы встречать людей там, где они есть, и делиться надеждой живого Бога.</p>
-            </div>
-          </div>
 
           <div class="dept-card">
             <div class="dept-img"><img src="../assets/images/slidef3.jpg" alt=""></div>
             <div class="dept-body">
               <div class="dept-tag" data-i18n="comm_tag_baptism">Подготовка к крещению</div>
-              <h3 class="dept-name" data-i18n="comm_baptism_name">Подготовка к крещению</h3>
+              <h3 id="community-baptism-name" class="dept-name" data-i18n="comm_baptism_name">Подготовка к крещению</h3>
               <p class="dept-desc" data-i18n="comm_baptism_desc">Крещение — важный шаг в жизни каждого верующего. Мы сопровождаем тех, кто готовится к этому решению: через изучение Слова, молитву и личные встречи с пастором.</p>
             </div>
           </div>
@@ -332,7 +433,7 @@
             <div class="dept-img"><img src="../assets/images/alf.JPG" alt=""></div>
             <div class="dept-body">
               <div class="dept-tag" data-i18n="comm_tag_alpha">Курс</div>
-              <h3 class="dept-name" data-i18n="comm_alpha_name">Альфа курсы</h3>
+              <h3 id="community-alpha-name" class="dept-name" data-i18n="comm_alpha_name">Альфа курсы</h3>
               <p class="dept-desc" data-i18n="comm_alpha_desc">Альфа — это курс для тех, кто ищет ответы на главные вопросы жизни: «Есть ли Бог?», «Зачем я живу?», «Что дальше?». Открытое место без осуждения, где можно задать любой вопрос.</p>
             </div>
           </div>
@@ -341,7 +442,7 @@
             <div class="dept-img"><img src="../assets/images/lag.JPG" alt=""></div>
             <div class="dept-body">
               <div class="dept-tag" data-i18n="comm_tag_travel">Выезды</div>
-              <h3 class="dept-name" data-i18n="comm_camps_name">Выезды в лагеря</h3>
+              <h3 id="community-camps-name" class="dept-name" data-i18n="comm_camps_name">Выезды в лагеря</h3>
               <p class="dept-desc" data-i18n="comm_camps_desc">Лагерь — это особое время. Вдали от повседневности, среди природы, рядом с братьями и сёстрами — здесь происходят встречи с Богом, которые меняют жизнь навсегда.</p>
             </div>
           </div>
@@ -350,7 +451,7 @@
             <div class="dept-img"><img src="../assets/images/gri.PNG" alt=""></div>
             <div class="dept-body">
               <div class="dept-tag" data-i18n="comm_tag_fun">Общение</div>
-              <h3 class="dept-name" data-i18n="comm_grill_name">Гриль</h3>
+              <h3 id="community-grill-name" class="dept-name" data-i18n="comm_grill_name">Гриль</h3>
               <p class="dept-desc" data-i18n="comm_grill_desc">Хороший огонь, вкусная еда и настоящие разговоры. Грильевые вечера — одно из самых тёплых мест, где рождается дружба и доверие в нашей общине.</p>
             </div>
           </div>
@@ -359,8 +460,8 @@
             <div class="dept-img"><img src="../assets/images/ubo.jpeg" alt=""></div>
             <div class="dept-body">
               <div class="dept-tag" data-i18n="comm_tag_service">Совместное служение</div>
-              <h3 class="dept-name" data-i18n="comm_cleaning_name">Общецерковная уборка</h3>
-              <p class="dept-desc" data-i18n="comm_cleaning_desc">Вместе мы заботимся о нашем доме. Общецерковная уборка — это не просто уход за помещением, это выражение любви к церкви и друг к другу. Когда трудимся вместе — сближаемся.</p>
+              <h3 id="community-cleaning-name" class="dept-name" data-i18n="comm_cleaning_name">Общецерковная уборка</h3>
+              <p class="dept-desc" data-i18n="comm_cleaning_desc">Вместе мы заботимся о нашем доме. Общецерковная уборка — это не просто уход за помещением, это выражение любви к церкви и друг к другу.</p>
             </div>
           </div>
 
@@ -369,20 +470,13 @@
           <div class="dept-card">
             <div class="dept-img"><img src="../assets/images/worsh.jpg" alt=""></div>
             <div class="dept-body">
-              <div class="dept-tag" data-i18n="comm_tag_service">Прославление</div>
-              <h3 class="dept-name" data-i18n="comm_evan_name">Вечер Хвалы</h3>
-              <p class="dept-desc" data-i18n="comm_evan_desc">Вместе мы заботимся о нашем доме. Общецерковная уборка — это не просто уход за помещением, это выражение любви к церкви и друг к другу. Когда трудимся вместе — сближаемся.</p>
+              <div class="dept-tag" data-i18n="community_worship_tag">Прославление</div>
+              <h3 id="community-worship-name" class="dept-name" data-i18n="community_worship_name">Вечер Хвалы</h3>
+              <p class="dept-desc" data-i18n="community_worship_desc">На Вечере хвалы мы собираемся, чтобы вместе прославлять Бога пением, молиться и благодарить Его. Во время встречи можно петь вместе с другими или посвятить время тихой молитве.</p>
             </div>
           </div>
         </div>
       </div>
-
-
-        </div>
-      </div>
-
-      
-
 
     </div>
   </section>
@@ -393,12 +487,14 @@
   <div class="footer-inner">
     <div class="footer-brand">
       <h3>Brama do <em>Nieba</em></h3>
-      <p data-i18n="footer_desc">Церковь Бога в Польше. Познань.</p>
+      <p data-i18n="footer_desc">Kościół Boży w Polsce</p>
       <div style="margin-top:1.2rem;display:flex;gap:0.8rem;flex-wrap:wrap">
+        <div class="social-link">Instagram</div>
         <div class="social-link">YouTube</div>
         <div class="social-link">Facebook</div>
-        <div class="social-link">Instagram</div>
       </div>
+      <a class="footer-privacy-link" href="../privacy/index.html" data-page="../privacy/index.html" data-i18n="privacy_footer_link">Klauzula informacyjna</a>
+      <button type="button" class="footer-cookie-settings" data-cookie-settings data-i18n="youtube_consent_settings" aria-controls="cookie-notice" aria-expanded="false" hidden>Настройки cookies</button>
     </div>
     <div class="footer-col">
       <h4 data-i18n="footer_pages">Страницы</h4>
@@ -416,7 +512,7 @@
       <h4 data-i18n="footer_contact">Контакты</h4>
       <ul>
         <li><a>Poznań, ul. Eugeniusza Paukszty 1</a></li>
-        <li><a data-i18n="service_time">Воскресенье в 16:00</a></li>
+        <li><a data-i18n="footer_service_time">Воскресенье 16:00</a></li>
       </ul>
     </div>
   </div>

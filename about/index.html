@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Brama do Nieba — Kościół Boży w Polsce</title>
+<title data-i18n-title="nav_about">Brama do Nieba — Kościół Boży w Polsce</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -14,10 +14,10 @@
 
 <!-- NAV -->
 <nav id="main-nav">
-  <div class="main-nav-logo">
+  <a class="main-nav-logo" href="../index.html" data-page="../index.html">
     <img src="../assets/images/logo.svg" alt="" class="nav-logo-img">
     <div class="nav-logo">Brama do <span>Nieba</span></div>
-  </div>
+  </a>
   <ul class="nav-links">
     <li><a href="../index.html" data-page="../index.html" data-i18n="nav_home">Главная</a></li>
     <li><a href="index.html" data-page="index.html" data-i18n="nav_about">О нас</a></li>
@@ -33,6 +33,7 @@
       <button class="lang-btn" onclick="setLang('pl')">PL</button>
       <button class="lang-btn" onclick="setLang('uk')">UK</button>
       <button class="lang-btn" onclick="setLang('en')">EN</button>
+      <button class="lang-btn" onclick="setLang('be')" lang="be" aria-label="Беларуская">BE</button>
     </div>
     <div class="burger" id="burger" onclick="toggleMenu()">
       <span></span><span></span><span></span>
@@ -54,6 +55,7 @@
     <button class="lang-btn" onclick="setLang('pl')">PL</button>
     <button class="lang-btn" onclick="setLang('uk')">UK</button>
     <button class="lang-btn" onclick="setLang('en')">EN</button>
+    <button class="lang-btn" onclick="setLang('be')" lang="be" aria-label="Беларуская">BE</button>
   </div>
 </div>
 
@@ -116,47 +118,52 @@
       </div>
 
       <div class="section-label reveal" data-i18n="label_history">История</div>
-      <h2 class="section-title reveal" data-i18n="history_title">Путь <em>веры</em></h2>
+      <h2 class="section-title reveal" data-i18n="history_title">И помни весь путь, которым вёл тебя Господь, Бог твой… (Втор. 8:2)</h2>
       <div class="timeline reveal reveal-delay-2">
         <div class="timeline-item">
           <div class="timeline-year">2020</div>
-          <div class="timeline-text" data-i18n="history_1">«Brama do nieba» — молодая церковь, открытая в конце 2020 года.</div>
+          <div class="timeline-text" data-i18n="history_1">«Brama do nieba» — молодая церковь, открытая в конце 2020 года. Всё началось в ноябре с маленького подвального помещения, где в первый день локдауна стартовало первое служение. Несмотря на сложности того времени, церковь продолжала расти и развиваться.</div>
         </div>
         <div class="timeline-item">
-          <div class="timeline-year" data-i18n="history_y2">Позже</div>
-          <div class="timeline-text" data-i18n="history_2">Всё началось в ноябре с маленького подвального помещения, где в первый день локдауна стартовало первое служение. Несмотря на сложности того времени, церковь продолжала расти и развиваться.</div>
+          <div class="timeline-year" data-i18n="history_y2">2021</div>
+          <div class="timeline-text" data-i18n="history_2">Мы продолжали арендовать прежнее помещение и сняли ещё одно, более просторное. Теперь у нас было два помещения, а богослужения по-прежнему проходили в один поток. Мы провели первое крещение. Церковь росла, развивались служения, приходили новые люди. Они посвящали свою жизнь Богу, становились служителями и ревностно созидали церковь.</div>
         </div>
         <div class="timeline-item">
-          <div class="timeline-year" data-i18n="history_y3">2021</div>
-          <div class="timeline-text" data-i18n="history_3">Уже к середине 2021 года служения проходили в более просторном помещении, а позже церковь переехала ещё раз, продолжая двигаться вперёд.</div>
+          <div class="timeline-year" data-i18n="history_y3">2022</div>
+          <div class="timeline-text" data-i18n="history_3">После начала полномасштабной войны мы помогали переселенцам и отправляли гуманитарную помощь людям в Украине. Когда мы лишились большого здания, то вернулись в маленькое подвальное помещение и стали проводить богослужения в два потока. В это же время мы искали новое место для встреч. Это было трудное время, но Бог провёл нас через него и дал нам просторное помещение, в котором мы собираемся сегодня. Мы верим, что Бог приготовил для нас ещё большее и лучшее будущее.</div>
         </div>
         <div class="timeline-item">
-          <div class="timeline-year" data-i18n="history_y4">Сегодня</div>
-          <div class="timeline-text" data-i18n="history_4">Сегодня «Путь Веры» — это церковь, которая проходит свой путь роста, развития и расширения служения. Церковь входит в объединение Church of God, основанное в 1886 году.</div>
+          <div class="timeline-year">2024–2027</div>
+          <div class="timeline-text" data-i18n="history_2024_2027">Церковь богатеет спасёнными душами, проводит крещения, обучает и наставляет людей. С Божьим благословением мы проходим через кризисы, служим другим и ставим перед собой новые цели. В 2024 году в Сопоте закладывается Kościół uczniów Chrystusa. Туда отправляются миссионеры Тимофей, Ольга и Оксана. В том же году в Познани открывается церковь «Nowe życie», где служит семья Дениса и Светы.</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-year">Brama do Nieba</div>
+          <div class="timeline-text" data-i18n="history_4">Brama do Nieba продолжает расти, развиваться и расширять своё служение. Мы входим в объединение Church of God, основанное в 1886 году в штате Теннесси. Мы продолжаем учиться и совершенствоваться, чтобы воплощать видение, которое Бог вложил в наши сердца: «Жизнь рождает жизнь».</div>
         </div>
       </div>
-      </div>
-        
 
       <div class="section-label reveal" style="margin-top:4rem" data-i18n="label_vision">Видение</div>
       <h2 class="section-title reveal" data-i18n="vision_title2">Кто мы <em>есть</em></h2>
       <div class="vision-quote reveal reveal-delay-2">
-        <p data-i18n="vision_text">Жизнь рождает жизнь - Бог призвал каждого спасенного человека делиться радостной новостью которая говорит об Иисусе Христе и таким образом жизнь которую мы имеем в Боге зарождается в тех кто слышат и откликаются на Божий призыв! Горя желанием распространять Евангелие церковь стремится к целостности а затем и умножению новых церквей по всей Польше а так же за пределами этой страны</p>
+        <p data-i18n="vision_text">Жизнь рождает жизнь - Бог призвал каждого спасенного человека делиться радостной новостью которая говорит об Иисусе Христе и таким образом жизнь которую мы имеем в Боге зарождается в тех, кто слышит и откликается на Божий призыв! Горя желанием распространять Евангелие церковь стремится к целостности а затем и умножению новых церквей по всей Польше а так же за пределами этой страны</p>
       </div>
     </div>
   </section>
+</div>
 
 <!-- FOOTER -->
 <footer id="main-footer">
   <div class="footer-inner">
     <div class="footer-brand">
       <h3>Brama do <em>Nieba</em></h3>
-      <p data-i18n="footer_desc">Церковь Бога в Польше. Познань.</p>
+      <p data-i18n="footer_desc">Kościół Boży w Polsce</p>
       <div style="margin-top:1.2rem;display:flex;gap:0.8rem;flex-wrap:wrap">
+        <div class="social-link">Instagram</div>
         <div class="social-link">YouTube</div>
         <div class="social-link">Facebook</div>
-        <div class="social-link">Instagram</div>
       </div>
+      <a class="footer-privacy-link" href="../privacy/index.html" data-page="../privacy/index.html" data-i18n="privacy_footer_link">Klauzula informacyjna</a>
+      <button type="button" class="footer-cookie-settings" data-cookie-settings data-i18n="youtube_consent_settings" aria-controls="cookie-notice" aria-expanded="false" hidden>Настройки cookies</button>
     </div>
     <div class="footer-col">
       <h4 data-i18n="footer_pages">Страницы</h4>
@@ -174,7 +181,7 @@
       <h4 data-i18n="footer_contact">Контакты</h4>
       <ul>
         <li><a>Poznań, ul. Eugeniusza Paukszty 1</a></li>
-        <li><a data-i18n="service_time">Воскресенье в 16:00</a></li>
+        <li><a data-i18n="footer_service_time">Воскресенье 16:00</a></li>
       </ul>
     </div>
   </div>

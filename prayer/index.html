@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Brama do Nieba — Kościół Boży w Polsce</title>
+<title data-i18n-title="nav_prayer">Brama do Nieba — Kościół Boży w Polsce</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -14,10 +14,10 @@
 
 <!-- NAV -->
 <nav id="main-nav">
-  <div class="main-nav-logo">
+  <a class="main-nav-logo" href="../index.html" data-page="../index.html">
     <img src="../assets/images/logo.svg" alt="" class="nav-logo-img">
     <div class="nav-logo">Brama do <span>Nieba</span></div>
-  </div>
+  </a>
   <ul class="nav-links">
     <li><a href="../index.html" data-page="../index.html" data-i18n="nav_home">Главная</a></li>
     <li><a href="../about/index.html" data-page="../about/index.html" data-i18n="nav_about">О нас</a></li>
@@ -33,6 +33,7 @@
       <button class="lang-btn" onclick="setLang('pl')">PL</button>
       <button class="lang-btn" onclick="setLang('uk')">UK</button>
       <button class="lang-btn" onclick="setLang('en')">EN</button>
+      <button class="lang-btn" onclick="setLang('be')" lang="be" aria-label="Беларуская">BE</button>
     </div>
     <div class="burger" id="burger" onclick="toggleMenu()">
       <span></span><span></span><span></span>
@@ -54,35 +55,36 @@
     <button class="lang-btn" onclick="setLang('pl')">PL</button>
     <button class="lang-btn" onclick="setLang('uk')">UK</button>
     <button class="lang-btn" onclick="setLang('en')">EN</button>
+    <button class="lang-btn" onclick="setLang('be')" lang="be" aria-label="Беларуская">BE</button>
   </div>
 </div>
 
 <div id="page-prayer" class="page active">
   <div class="page-hero" style="text-align:center">
     <div class="section-label" style="justify-content:center" data-i18n="nav_prayer">Молитва</div>
-    <h1 class="page-hero-title reveal" data-i18n="prayer_title">Мы будем <em>молиться</em></h1>
-    <p class="section-body reveal reveal-delay-2" style="margin:1.5rem auto 0;text-align:center;max-width:520px" data-i18n="prayer_intro">Поделитесь своей нуждой — мы верим в силу молитвы.</p>
+    <h1 class="page-hero-title reveal" data-i18n="prayer_title">Поделись своей нуждой — мы верим в силу молитвы</h1>
   </div>
   <section style="background:var(--white);">
     <div class="section-inner">
       <div class="prayer-container">
-        <div class="prayer-form reveal">
+        <form class="prayer-form reveal" id="prayer-form" action="../api/prayer" method="post">
           <div class="form-group">
-            <label class="form-label" for="prayer-name" data-i18n="form_name">Ваше имя</label>
-            <input class="form-input" type="text" id="prayer-name" placeholder="Имя">
-            <div class="form-error" id="name-error" data-i18n="err_name">Пожалуйста, введите ваше имя</div>
+            <label class="form-label" for="prayer-name" data-i18n="prayer_form_name">Ваше имя</label>
+            <input class="form-input" type="text" id="prayer-name" name="name" maxlength="100" required placeholder="Имя" data-i18n-placeholder="prayer_placeholder_name" autocomplete="off">
           </div>
           <div class="form-group">
-            <label class="form-label" for="prayer-request" data-i18n="form_prayer">Молитвенная нужда</label>
-            <textarea class="form-textarea" id="prayer-request" placeholder="Поделитесь вашей нуждой..."></textarea>
-            <div class="form-error" id="prayer-error" data-i18n="err_prayer">Пожалуйста, напишите вашу молитвенную нужду</div>
+            <label class="form-label" for="prayer-request" data-i18n="prayer_form_request">Молитвенная нужда</label>
+            <textarea class="form-textarea" id="prayer-request" name="message" maxlength="1500" required placeholder="Поделитесь вашей нуждой..." data-i18n-placeholder="prayer_placeholder_request"></textarea>
           </div>
-          <button class="btn-primary" style="width:100%;padding:1rem" onclick="submitPrayer()" data-i18n="form_submit">Отправить молитву</button>
-          <div class="form-success" id="prayer-success">
-            <div style="font-size:2rem;margin-bottom:0.5rem">✦</div>
-            <span data-i18n="form_success">Мы получили вашу молитву и будем молиться за вас. Бог слышит!</span>
-          </div>
-        </div>
+          <label class="prayer-consent">
+            <input type="checkbox" name="consent" value="yes" required>
+            <span data-i18n="prayer_consent">Я согласен на обработку моей просьбы и её передачу в закрытую группу команды церкви в Telegram. Я могу отозвать согласие, обратившись к церкви.</span>
+          </label>
+          <p class="form-privacy"><span data-i18n="prayer_third_party">Пожалуйста, не указывай чужие имена или другие данные, по которым можно узнать человека.</span> <a href="../privacy/index.html" data-page="../privacy/index.html" data-i18n="privacy_footer_link">Уведомление о конфиденциальности</a></p>
+          <button type="submit" class="btn-primary" style="width:100%;padding:1rem" data-i18n="prayer_form_send">Отправить молитву</button>
+          <audio id="prayer-chant" preload="auto" src="../assets/audio/prayer-kyrie.wav?v=5"></audio>
+          <p class="prayer-form-notice" role="status" aria-live="polite"></p>
+        </form>
       </div>
     </div>
   </section>
@@ -93,12 +95,14 @@
   <div class="footer-inner">
     <div class="footer-brand">
       <h3>Brama do <em>Nieba</em></h3>
-      <p data-i18n="footer_desc">Церковь Бога в Польше. Познань.</p>
+      <p data-i18n="footer_desc">Kościół Boży w Polsce</p>
       <div style="margin-top:1.2rem;display:flex;gap:0.8rem;flex-wrap:wrap">
+        <div class="social-link">Instagram</div>
         <div class="social-link">YouTube</div>
         <div class="social-link">Facebook</div>
-        <div class="social-link">Instagram</div>
       </div>
+      <a class="footer-privacy-link" href="../privacy/index.html" data-page="../privacy/index.html" data-i18n="privacy_footer_link">Klauzula informacyjna</a>
+      <button type="button" class="footer-cookie-settings" data-cookie-settings data-i18n="youtube_consent_settings" aria-controls="cookie-notice" aria-expanded="false" hidden>Настройки cookies</button>
     </div>
     <div class="footer-col">
       <h4 data-i18n="footer_pages">Страницы</h4>
@@ -116,7 +120,7 @@
       <h4 data-i18n="footer_contact">Контакты</h4>
       <ul>
         <li><a>Poznań, ul. Eugeniusza Paukszty 1</a></li>
-        <li><a data-i18n="service_time">Воскресенье в 16:00</a></li>
+        <li><a data-i18n="footer_service_time">Воскресенье 16:00</a></li>
       </ul>
     </div>
   </div>

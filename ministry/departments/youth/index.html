@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title data-i18n-title="dept_youth_name">Молодёжное служение | Brama do Nieba</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../assets/css/site.css">
+<script defer src="../../../assets/js/site.js"></script>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="main-nav">
+  <a class="main-nav-logo" href="../../../index.html" data-page="../../../index.html">
+    <img src="../../../assets/images/logo.svg" alt="" class="nav-logo-img">
+    <div class="nav-logo">Brama do <span>Nieba</span></div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="../../../index.html" data-page="../../../index.html" data-i18n="nav_home">Главная</a></li>
+    <li><a href="../../../about/index.html" data-page="../../../about/index.html" data-i18n="nav_about">О нас</a></li>
+    <li><a href="../../../watch/index.html" data-page="../../../watch/index.html" data-i18n="nav_watch">Смотреть</a></li>
+    <li><a href="../../index.html" data-page="../../index.html" data-i18n="nav_ministry">Служение</a></li>
+    <li><a href="../../../beliefs/index.html" data-page="../../../beliefs/index.html" data-i18n="nav_beliefs">Вера</a></li>
+    <li><a href="../../../give/index.html" data-page="../../../give/index.html" data-i18n="nav_give">Пожертвование</a></li>
+    <li><a href="../../../prayer/index.html" data-page="../../../prayer/index.html" data-i18n="nav_prayer">Молитва</a></li>
+  </ul>
+  <div style="display:flex;align-items:center;gap:1rem;">
+    <div class="lang-switcher">
+      <button class="lang-btn active" onclick="setLang('ru')">RU</button>
+      <button class="lang-btn" onclick="setLang('pl')">PL</button>
+      <button class="lang-btn" onclick="setLang('uk')">UK</button>
+      <button class="lang-btn" onclick="setLang('en')">EN</button>
+      <button class="lang-btn" onclick="setLang('be')" lang="be" aria-label="Беларуская">BE</button>
+    </div>
+    <div class="burger" id="burger" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobile-menu">
+  <a href="../../../index.html" data-page="../../../index.html" data-i18n="nav_home">Главная</a>
+  <a href="../../../about/index.html" data-page="../../../about/index.html" data-i18n="nav_about">О нас</a>
+  <a href="../../../watch/index.html" data-page="../../../watch/index.html" data-i18n="nav_watch">Смотреть</a>
+  <a href="../../index.html" data-page="../../index.html" data-i18n="nav_ministry">Служение</a>
+  <a href="../../../beliefs/index.html" data-page="../../../beliefs/index.html" data-i18n="nav_beliefs">Вера</a>
+  <a href="../../../give/index.html" data-page="../../../give/index.html" data-i18n="nav_give">Пожертвование</a>
+  <a href="../../../prayer/index.html" data-page="../../../prayer/index.html" data-i18n="nav_prayer">Молитва</a>
+  <div class="mobile-lang">
+    <button class="lang-btn active" onclick="setLang('ru')">RU</button>
+    <button class="lang-btn" onclick="setLang('pl')">PL</button>
+    <button class="lang-btn" onclick="setLang('uk')">UK</button>
+    <button class="lang-btn" onclick="setLang('en')">EN</button>
+    <button class="lang-btn" onclick="setLang('be')" lang="be" aria-label="Беларуская">BE</button>
+  </div>
+</div>
+
+<main class="page active">
+  <section class="department-page" aria-labelledby="department-title">
+    <div class="section-inner">
+      <a class="profile-back" href="../../index.html#min-departments" data-page="../../index.html#min-departments" data-i18n="department_back">К отделам церкви</a>
+      <img class="department-photo" src="../../../assets/images/of1.png" alt="" decoding="async">
+      <h1 class="section-title department-title" id="department-title" data-i18n="dept_youth_name">Молодёжное служение</h1>
+      <article class="department-article">
+        <p data-i18n="dept_youth_desc">На молодёжных встречах мы знакомимся, обсуждаем вопросы о Боге и говорим о том, как жить по вере в учёбе, семье и дружбе. Здесь можно найти друзей и попробовать себя в служении.</p>
+        <div class="department-copy">
+        <p data-i18n="ministry_copy_youth_1">Молодёжное служение даёт возможность подросткам и молодым людям знакомиться, говорить о вере и вместе разбираться с вопросами, которые возникают в учёбе, семье и дружбе. Здесь разговор о Боге связан с реальной жизнью и тем, что волнует участников сейчас.</p>
+        <p data-i18n="ministry_copy_youth_2">Можно прийти ради общения, познакомиться с ребятами и постепенно включиться в жизнь команды. Мы хотим, чтобы молодые люди могли честно задавать вопросы, учиться слышать друг друга и пробовать себя в служении, когда будут к этому готовы.</p>
+        <p data-i18n="ministry_copy_youth_3">Если хочешь познакомиться с ребятами и поговорить о вере, приходи на молодёжную встречу. Можешь взять с собой друга. Будем рады познакомиться, услышать, что тебе интересно, и просто провести время вместе.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+</main>
+
+<!-- FOOTER -->
+<footer id="main-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <h3>Brama do <em>Nieba</em></h3>
+      <p data-i18n="footer_desc">Kościół Boży w Polsce</p>
+      <div style="margin-top:1.2rem;display:flex;gap:0.8rem;flex-wrap:wrap">
+        <div class="social-link">Instagram</div>
+        <div class="social-link">YouTube</div>
+        <div class="social-link">Facebook</div>
+      </div>
+      <a class="footer-privacy-link" href="../../../privacy/index.html" data-page="../../../privacy/index.html" data-i18n="privacy_footer_link">Klauzula informacyjna</a>
+      <button type="button" class="footer-cookie-settings" data-cookie-settings data-i18n="youtube_consent_settings" aria-controls="cookie-notice" aria-expanded="false" hidden>Настройки cookies</button>
+    </div>
+    <div class="footer-col">
+      <h4 data-i18n="footer_pages">Страницы</h4>
+      <ul>
+        <li><a href="../../../index.html" data-page="../../../index.html" data-i18n="nav_home">Главная</a></li>
+        <li><a href="../../../about/index.html" data-page="../../../about/index.html" data-i18n="nav_about">О нас</a></li>
+        <li><a href="../../../watch/index.html" data-page="../../../watch/index.html" data-i18n="nav_watch">Смотреть</a></li>
+        <li><a href="../../index.html" data-page="../../index.html" data-i18n="nav_ministry">Служение</a></li>
+        <li><a href="../../../beliefs/index.html" data-page="../../../beliefs/index.html" data-i18n="nav_beliefs">Вера</a></li>
+        <li><a href="../../../give/index.html" data-page="../../../give/index.html" data-i18n="nav_give">Пожертвование</a></li>
+        <li><a href="../../../prayer/index.html" data-page="../../../prayer/index.html" data-i18n="nav_prayer">Молитва</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4 data-i18n="footer_contact">Контакты</h4>
+      <ul>
+        <li><a>Poznań, ul. Eugeniusza Paukszty 1</a></li>
+        <li><a data-i18n="footer_service_time">Воскресенье 16:00</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2024 Brama do Nieba · Kościół Boży w Polsce</p>
+    <p data-i18n="slogan">«Жизнь рождает жизнь»</p>
+  </div>
+</footer>
+
+
+</body>
+</html>

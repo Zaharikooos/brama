@@ -4,9 +4,57 @@ import { mkdir, readFile, rename, stat, writeFile } from 'node:fs/promises';
 import { dirname, extname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { pollTelegram } from './bot.mjs';
+import { contactRequestHandler, sponsorshipHandler, homeGroupRequestHandler, prayerRequestHandler, partnershipRequestHandler } from './sponsorship.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const port = Number(process.env.PORT ?? 3000);
+const token = process.env.TELEGRAM_BOT_TOKEN?.trim();
+const inboxChatId = process.env.TELEGRAM_INBOX_CHAT_ID?.trim();
+const paymentLink = process.env.DONATION_CHECKOUT_URL?.trim();
+const checkout = paymentLink ? new URL(paymentLink) : null;
+if (checkout && (checkout.protocol !== 'https:' || checkout.username || checkout.password)) {
+  throw new Error('DONATION_CHECKOUT_URL must be an HTTPS checkout link.');
+}
+
+function telegramNotification(label) {
+  if (!token || !/^-\d+$/.test(inboxChatId ?? '')) return undefined;
+  return async ({ id, name, contact, message, profile, group }) => {
+    const text = [
+      label, `Имя: ${name}`, contact && `Контакт: ${contact}`,
+      profile && `Профиль: ${profile}`, group && `Группа: ${group}`,
+      message && `\n${message}`, `\nЗаявка: ${id}`,
+    ].filter(Boolean).join('\n');
+    const response = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ chat_id: inboxChatId, text, link_preview_options: { is_disabled: true }, protect_content: true }),
+      signal: AbortSignal.timeout(6000),
+    });
+    if (!response.ok || !(await response.json()).ok) throw new Error('Telegram delivery failed');
+  };
+}
+
+const receiveSponsorship = sponsorshipHandler({
+  siteRoot: root,
+  notify: telegramNotification('Предложение о поддержке служителя'),
+  inbox: resolve(process.env.SPONSORSHIP_DATA_DIR ?? resolve(root, 'news-server/data/sponsorship')),
+});
+const receiveHomeGroupRequest = homeGroupRequestHandler({
+  notify: telegramNotification('Заявка в домашнюю группу'),
+  inbox: resolve(process.env.HOME_GROUP_DATA_DIR ?? resolve(root, 'news-server/data/home-groups')),
+});
+const receiveContact = contactRequestHandler({
+  notify: telegramNotification('Вопрос с сайта'),
+  inbox: resolve(process.env.CONTACT_DATA_DIR ?? resolve(root, 'news-server/data/contact')),
+});
+const receivePrayer = prayerRequestHandler({
+  notify: telegramNotification('Молитвенная просьба'),
+  inbox: resolve(process.env.PRAYER_DATA_DIR ?? resolve(root, 'news-server/data/prayers')),
+});
+const receivePartnership = partnershipRequestHandler({
+  notify: telegramNotification('Предложение о партнёрстве'),
+  inbox: resolve(process.env.PARTNERSHIP_DATA_DIR ?? resolve(root, 'news-server/data/partnership')),
+});
 const storage = resolve(process.env.NEWS_DATA_FILE ?? resolve(root, 'news-server/data/news.json'));
 let articles = [];
 try {
@@ -42,18 +90,46 @@ const mime = {
   '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8',
   '.css': 'text/css; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png',
   '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp',
+  '.wav': 'audio/wav', '.mp3': 'audio/mpeg',
 };
-const page = /^\/(?:index\.html|(?:about|watch|ministry|beliefs|give|prayer)\/(?:index\.html)?)?$/;
+const page = /^\/(?:index\.html|(?:about|watch|ministry|beliefs|give|prayer|privacy)\/(?:index\.html)?|ministry\/(?:people|departments|community)\/[a-z-]+\/(?:index\.html)?)?$/;
 const asset = /^\/assets\/(?:css|js|images)\/[a-zA-Z0-9_-]+\.[a-zA-Z0-9]+$/;
 
 createServer(async (req, res) => {
   res.setHeader('X-Content-Type-Options', 'nosniff');
-  if (req.method !== 'GET' && req.method !== 'HEAD') {
-    res.writeHead(405, { Allow: 'GET, HEAD' }).end();
-    return;
-  }
   try {
     let path = new URL(req.url, 'http://localhost').pathname;
+    if (path === '/api/prayer') {
+      await receivePrayer(req, res);
+      return;
+    }
+    if (path === '/api/partnership') {
+      await receivePartnership(req, res);
+      return;
+    }
+    if (path === '/api/donation-checkout' && req.method === 'GET') {
+      res.writeHead(200, {
+        'Content-Type': 'application/json; charset=utf-8',
+        'Cache-Control': 'no-store',
+      }).end(JSON.stringify({ url: checkout?.href ?? null }));
+      return;
+    }
+    if (path === '/api/home-group-request') {
+      await receiveHomeGroupRequest(req, res);
+      return;
+    }
+    if (path === '/api/contact') {
+      await receiveContact(req, res);
+      return;
+    }
+    if (path === '/api/sponsorship') {
+      await receiveSponsorship(req, res);
+      return;
+    }
+    if (req.method !== 'GET' && req.method !== 'HEAD') {
+      res.writeHead(405, { Allow: 'GET, HEAD' }).end();
+      return;
+    }
     if (path === '/api/news') {
       res.writeHead(200, {
         'Content-Type': 'application/json; charset=utf-8',
@@ -61,7 +137,7 @@ createServer(async (req, res) => {
       }).end(req.method === 'HEAD' ? undefined : JSON.stringify(store.all()));
       return;
     }
-    if (!page.test(path) && !asset.test(path)) {
+    if (!page.test(path) && !asset.test(path) && !/^\/assets\/audio\/(?:help-(?:(?:ding|notification)\.wav|(?:hello|goodbye)\.mp3)|prayer-kyrie\.wav)$/.test(path)) {
       res.writeHead(404).end();
       return;
     }
@@ -86,7 +162,6 @@ createServer(async (req, res) => {
   }
 }).listen(port, process.env.HOST ?? '127.0.0.1', () => {
   console.log(`Сайт запущен, порт ${port}.`);
-  const token = process.env.TELEGRAM_BOT_TOKEN?.trim();
   const admins = new Set((process.env.TELEGRAM_ADMIN_IDS ?? '').split(',').map(id => id.trim()).filter(id => /^\d+$/.test(id)));
   if (token) void pollTelegram({ token, admins, store });
 });

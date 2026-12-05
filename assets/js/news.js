@@ -12,7 +12,9 @@
     const formatDate = new Intl.DateTimeFormat(document.documentElement.lang, {
       dateStyle: 'long', timeZone: 'Europe/Warsaw',
     });
-    const cards = articles.map(({ title, description, publishedAt }) => {
+    const cards = articles.map(article => {
+      const { publishedAt } = article;
+      const { title, description } = article.translations?.[document.documentElement.lang] ?? article;
       const card = document.createElement('article');
       card.className = 'news-card';
       const heading = document.createElement('h3');

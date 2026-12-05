@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Brama do Nieba — Kościół Boży w Polsce</title>
+<title data-i18n-title="nav_give">Brama do Nieba — Kościół Boży w Polsce</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -14,10 +14,10 @@
 
 <!-- NAV -->
 <nav id="main-nav">
-  <div class="main-nav-logo">
+  <a class="main-nav-logo" href="../index.html" data-page="../index.html">
     <img src="../assets/images/logo.svg" alt="" class="nav-logo-img">
     <div class="nav-logo">Brama do <span>Nieba</span></div>
-  </div>
+  </a>
   <ul class="nav-links">
     <li><a href="../index.html" data-page="../index.html" data-i18n="nav_home">Главная</a></li>
     <li><a href="../about/index.html" data-page="../about/index.html" data-i18n="nav_about">О нас</a></li>
@@ -33,6 +33,7 @@
       <button class="lang-btn" onclick="setLang('pl')">PL</button>
       <button class="lang-btn" onclick="setLang('uk')">UK</button>
       <button class="lang-btn" onclick="setLang('en')">EN</button>
+      <button class="lang-btn" onclick="setLang('be')" lang="be" aria-label="Беларуская">BE</button>
     </div>
     <div class="burger" id="burger" onclick="toggleMenu()">
       <span></span><span></span><span></span>
@@ -54,6 +55,7 @@
     <button class="lang-btn" onclick="setLang('pl')">PL</button>
     <button class="lang-btn" onclick="setLang('uk')">UK</button>
     <button class="lang-btn" onclick="setLang('en')">EN</button>
+    <button class="lang-btn" onclick="setLang('be')" lang="be" aria-label="Беларуская">BE</button>
   </div>
 </div>
 
@@ -67,7 +69,6 @@
     <div class="section-inner">
       <div class="give-container">
         <div class="give-card reveal">
-          <div style="font-size:2.5rem;margin-bottom:1rem">🙏</div>
           <h2 data-i18n="give_card_title">Банковские реквизиты</h2>
           <p style="color:var(--muted);font-size:0.88rem;margin:0.5rem 0 2rem" data-i18n="give_card_sub">Переводы в PLN принимаются</p>
           <div class="bank-details">
@@ -88,8 +89,31 @@
               <span class="bank-value" data-i18n="bank_title_val">Darowizna</span>
             </div>
           </div>
+          <p id="donation-checkout" hidden>
+            <a class="btn-primary" data-i18n="give_checkout">Пожертвовать онлайн</a>
+          </p>
           <div class="give-note" data-i18n="give_note">Ваше пожертвование — это акт доверия Богу. Каждый вклад, большой или малый, помогает нам влиять на жизни людей в нашем городе.</div>
         </div>
+        <section class="give-card give-partner reveal" id="partnership" aria-labelledby="give-partner-title">
+          <h2 id="give-partner-title" data-i18n="give_partner_title">Стать партнёром</h2>
+          <p data-i18n="give_partner_intro">Если ты хочешь поддержать служение пастора, выбери удобный для тебя способ.</p>
+          <ul class="give-partner-options">
+            <li data-i18n="give_partner_once">Разовая помощь — внеси пожертвование в удобный для тебя момент.</li>
+            <li data-i18n="give_partner_regular">Постоянное партнёрство — поддерживай служение молитвой и регулярными пожертвованиями в посильном для тебя размере.</li>
+          </ul>
+          <p class="give-note"><span data-i18n="give_partner_contact">Если хочешь обсудить партнёрство, обратись в финансовый отдел.</span> <a class="give-partner-link" href="../ministry/people/roman-linyuk/index.html" data-page="../ministry/people/roman-linyuk/index.html">Роман Линюк</a></p>
+          <details class="partnership-request">
+            <summary data-i18n="give_partner_apply">Отправить предложение о партнёрстве</summary>
+            <form class="sponsor-form" id="partnership-form" method="post" action="../api/partnership">
+              <label><span data-i18n="profile_form_name">Имя</span><input name="name" autocomplete="name" maxlength="100" required></label>
+              <label><span data-i18n="help_form_contact">Как с тобой связаться</span><input name="contact" maxlength="160" required></label>
+              <label><span data-i18n="profile_form_message">Твоё предложение</span><textarea name="message" rows="3" maxlength="1500" required></textarea></label>
+              <p class="form-privacy"><a href="../privacy/index.html" data-page="../privacy/index.html" data-i18n="privacy_footer_link">Уведомление о конфиденциальности</a></p>
+              <button type="submit" class="btn-primary" data-i18n="profile_form_submit">Отправить</button>
+              <p role="status" aria-live="polite"></p>
+            </form>
+          </details>
+        </section>
       </div>
     </div>
   </section>
@@ -100,12 +124,14 @@
   <div class="footer-inner">
     <div class="footer-brand">
       <h3>Brama do <em>Nieba</em></h3>
-      <p data-i18n="footer_desc">Церковь Бога в Польше. Познань.</p>
+      <p data-i18n="footer_desc">Kościół Boży w Polsce</p>
       <div style="margin-top:1.2rem;display:flex;gap:0.8rem;flex-wrap:wrap">
+        <div class="social-link">Instagram</div>
         <div class="social-link">YouTube</div>
         <div class="social-link">Facebook</div>
-        <div class="social-link">Instagram</div>
       </div>
+      <a class="footer-privacy-link" href="../privacy/index.html" data-page="../privacy/index.html" data-i18n="privacy_footer_link">Klauzula informacyjna</a>
+      <button type="button" class="footer-cookie-settings" data-cookie-settings data-i18n="youtube_consent_settings" aria-controls="cookie-notice" aria-expanded="false" hidden>Настройки cookies</button>
     </div>
     <div class="footer-col">
       <h4 data-i18n="footer_pages">Страницы</h4>
@@ -123,7 +149,7 @@
       <h4 data-i18n="footer_contact">Контакты</h4>
       <ul>
         <li><a>Poznań, ul. Eugeniusza Paukszty 1</a></li>
-        <li><a data-i18n="service_time">Воскресенье в 16:00</a></li>
+        <li><a data-i18n="footer_service_time">Воскресенье 16:00</a></li>
       </ul>
     </div>
   </div>

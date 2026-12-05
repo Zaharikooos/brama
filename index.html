@@ -16,10 +16,10 @@
 
 <!-- NAV -->
 <nav id="main-nav">
-  <div class="main-nav-logo">
+  <a class="main-nav-logo" href="index.html" data-page="index.html">
     <img src="assets/images/logo.svg" alt="" class="nav-logo-img">
     <div class="nav-logo">Brama do <span>Nieba</span></div>
-  </div>
+  </a>
   <ul class="nav-links">
     <li><a href="index.html" data-page="index.html" data-i18n="nav_home">Главная</a></li>
     <li><a href="about/index.html" data-page="about/index.html" data-i18n="nav_about">О нас</a></li>
@@ -35,6 +35,7 @@
       <button class="lang-btn" onclick="setLang('pl')">PL</button>
       <button class="lang-btn" onclick="setLang('uk')">UK</button>
       <button class="lang-btn" onclick="setLang('en')">EN</button>
+      <button class="lang-btn" onclick="setLang('be')" lang="be" aria-label="Беларуская">BE</button>
     </div>
     <div class="burger" id="burger" onclick="toggleMenu()">
       <span></span><span></span><span></span>
@@ -56,6 +57,7 @@
     <button class="lang-btn" onclick="setLang('pl')">PL</button>
     <button class="lang-btn" onclick="setLang('uk')">UK</button>
     <button class="lang-btn" onclick="setLang('en')">EN</button>
+    <button class="lang-btn" onclick="setLang('be')" lang="be" aria-label="Беларуская">BE</button>
   </div>
 </div>
 
@@ -78,6 +80,33 @@
     </div>
   </section>
 
+  <section class="church-schedule" id="church-schedule" aria-labelledby="church-schedule-title">
+    <div class="section-inner">
+      <h2 class="section-title" id="church-schedule-title" data-i18n="church_schedule_title">Расписание церковных мероприятий</h2>
+      <ul class="church-schedule-grid">
+        <li class="church-schedule-card">
+          <h3><a href="ministry/departments/sunday/index.html" data-page="ministry/departments/sunday/index.html" data-i18n="sundays_home_label">Воскресное богослужение</a></h3>
+          <p data-i18n="service_time">Каждое воскресенье в 16:00</p>
+          <p>Poznań, ul. Eugeniusza Paukszty 1</p>
+        </li>
+        <li class="church-schedule-card">
+          <h3><a href="ministry/departments/hg/index.html" data-page="ministry/departments/hg/index.html" data-i18n="dept_hg_name">Домашние группы</a></h3>
+          <p><time datetime="19:00">19:00</time></p>
+        </li>
+        <li class="church-schedule-card">
+          <h3><a href="ministry/departments/youth/index.html" data-page="ministry/departments/youth/index.html" data-i18n="church_schedule_youth">Молодёжная встреча</a></h3>
+          <p><time datetime="18:00">18:00</time></p>
+          <p>Poznań, ul. Eugeniusza Paukszty 1</p>
+        </li>
+        <li class="church-schedule-card">
+          <h3><a href="ministry/departments/bible/index.html" data-page="ministry/departments/bible/index.html" data-i18n="dept_bible_name">Разбор Библии</a></h3>
+          <p><time datetime="19:00">19:00</time></p>
+          <p>Poznań, ul. Eugeniusza Paukszty 1</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
   <section class="church-news" id="church-news" aria-labelledby="church-news-title">
     <div class="section-inner">
       <h2 class="section-title" id="church-news-title" data-i18n="church_news_title">Новости церкви</h2>
@@ -97,7 +126,7 @@
           <div class="section-label" data-i18n="label_welcome">Добро пожаловать</div>
           <h2 class="section-title" data-i18n="intro_title">Место, где вы <em>дома</em></h2>
           <div class="gold-divider"></div>
-          <p class="section-body" data-i18n="intro_text">Мы верим, что людям нужно безопасное место, где они чувствуют себя как дома. Место, где Божья любовь проявляется через людей которые верят в Иисуса Христа.Познавая любовь Божию мы учимся ее проявлять в церкви и мы с удовольствием принимаем гостей а так же открыты для каждого что имеет желание присоединиться нашей духовной христианской семье.</p>
+          <p class="section-body" data-i18n="intro_text">Мы верим, что людям нужно безопасное место, где они чувствуют себя как дома. Место, где Божья любовь проявляется через людей, которые верят в Иисуса Христа. Познавая любовь Божию мы учимся ее проявлять в церкви и мы с удовольствием принимаем гостей, а также открыты для каждого, кто имеет желание присоединиться к нашей духовной христианской семье.</p>
           <br>
           <button class="btn-ghost" onclick="showPage('about/index.html')" style="margin-top:1rem" data-i18n="our_story">Наша история</button>
         </div>
@@ -140,8 +169,10 @@
       <div class="section-label reveal" data-i18n="label_online">Онлайн трансляция</div>
       <h2 class="section-title reveal reveal-delay-1" data-i18n="online_title">Смотрите <em>богослужение онлайн</em></h2>
       <p class="section-body reveal reveal-delay-2" data-i18n="online_sub">Присоединяйтесь к нам каждое воскресенье в 16:00.</p>
-      <div class="video-container reveal" style="margin-top: 2.5rem;">
-        <iframe src="https://www.youtube.com/embed/Kgt1wDkakmc" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+      <div class="video-container reveal" style="margin-top: 2.5rem;" data-youtube-id="Kgt1wDkakmc">
+        <div class="video-fallback" data-youtube-fallback>
+          <a class="btn-ghost" href="https://www.youtube.com/watch?v=Kgt1wDkakmc" target="_blank" rel="noopener noreferrer" data-i18n="youtube_consent_external">Смотреть на YouTube</a>
+        </div>
       </div>
     </div>
   </section>
@@ -173,17 +204,101 @@
     </div>
   </div>
 
+  <section class="group-finder-home" id="home-groups" aria-labelledby="home-groups-heading">
+    <div class="section-inner">
+      <h2 class="section-title" id="home-groups-heading" data-i18n="group_finder_title">Найди свою домашнюю группу</h2>
+      <p class="section-body group-finder-intro" data-i18n="group_finder_intro">Мы будем рады тебя видеть в тёплой атмосфере домашних групп.</p>
+      <div class="group-finder-grid">
+        <article class="department-meeting group-finder-card">
+          <img class="group-finder-photo" src="assets/images/zakhar.jpg" alt="" width="420" height="315" loading="lazy" decoding="async">
+          <div class="group-finder-card-body">
+            <h2 id="group-finder-zakhar" data-i18n="home_group_zakhar">Домашняя группа Захара</h2>
+            <dl>
+            <dt data-i18n="group_finder_district">Район</dt>
+            <dd data-i18n="group_finder_pending">Уточняется</dd>
+            <dt data-i18n="group_finder_time">Время встречи</dt>
+            <dd><time datetime="19:00">19:00</time></dd>
+          </dl>
+            <a class="group-finder-more" href="ministry/departments/hg-zakhar/index.html" data-page="ministry/departments/hg-zakhar/index.html" aria-describedby="group-finder-zakhar" data-i18n="department_more">Узнать больше</a>
+          </div>
+        </article>
+        <article class="department-meeting group-finder-card">
+          <img class="group-finder-photo" src="assets/images/dom.png" alt="" width="420" height="315" loading="lazy" decoding="async">
+          <div class="group-finder-card-body">
+            <h2 id="group-finder-roma" data-i18n="home_group_roma">Домашняя группа Ромы</h2>
+            <dl>
+            <dt data-i18n="group_finder_district">Район</dt>
+            <dd data-i18n="group_finder_pending">Уточняется</dd>
+            <dt data-i18n="group_finder_day">День встречи</dt>
+            <dd data-i18n="group_finder_pending">Уточняется</dd>
+          </dl>
+            <a class="group-finder-more" href="ministry/departments/hg-roma/index.html" data-page="ministry/departments/hg-roma/index.html" aria-describedby="group-finder-roma" data-i18n="department_more">Узнать больше</a>
+          </div>
+        </article>
+        <article class="department-meeting group-finder-card">
+          <img class="group-finder-photo" src="assets/images/dom.png" alt="" width="420" height="315" loading="lazy" decoding="async">
+          <div class="group-finder-card-body">
+            <h2 id="group-finder-aleksey" data-i18n="home_group_aleksey">Домашняя группа Алексея и Анастасии</h2>
+            <dl>
+            <dt data-i18n="group_finder_district">Район</dt>
+            <dd data-i18n="group_finder_pending">Уточняется</dd>
+            <dt data-i18n="group_finder_day">День встречи</dt>
+            <dd data-i18n="group_finder_pending">Уточняется</dd>
+          </dl>
+            <a class="group-finder-more" href="ministry/departments/hg-aleksey/index.html" data-page="ministry/departments/hg-aleksey/index.html" aria-describedby="group-finder-aleksey" data-i18n="department_more">Узнать больше</a>
+          </div>
+        </article>
+        <article class="department-meeting group-finder-card">
+          <img class="group-finder-photo" src="assets/images/dom.png" alt="" width="420" height="315" loading="lazy" decoding="async">
+          <div class="group-finder-card-body">
+            <h2 id="group-finder-masha" data-i18n="home_group_masha">Домашняя группа Марии</h2>
+            <dl>
+            <dt data-i18n="group_finder_district">Район</dt>
+            <dd data-i18n="group_finder_pending">Уточняется</dd>
+            <dt data-i18n="group_finder_day">День встречи</dt>
+            <dd data-i18n="group_finder_pending">Уточняется</dd>
+          </dl>
+            <a class="group-finder-more" href="ministry/departments/hg-masha/index.html" data-page="ministry/departments/hg-masha/index.html" aria-describedby="group-finder-masha" data-i18n="department_more">Узнать больше</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
   <section style="background: var(--white);">
     <div class="section-inner">
-      <div class="section-label reveal" data-i18n="label_sundays">Наши воскресенья</div>
-      <h2 class="section-title reveal reveal-delay-1" data-i18n="sundays_home_title">Каждое воскресенье — <em>живая встреча с Богом</em></h2>
-      <p class="section-body reveal reveal-delay-2" data-i18n="sundays_home_text">Воскресенье — это не просто собрание. Это день, когда мы вместе поклоняемся, слышим Слово Божье, молимся друг за друга и строим настоящие отношения.</p>
-      <div class="feature-cards" style="margin-top: 2.5rem;">
-        <div class="feature-card reveal"><div class="feature-icon">☕</div><h4 data-i18n="fc1_title">Общение</h4><p data-i18n="fc1_text">Перед служением мы проводим время вместе — кофе, разговоры и атмосфера семьи.</p></div>
-        <div class="feature-card reveal reveal-delay-1"><div class="feature-icon">🎶</div><h4 data-i18n="fc2_title">Прославление</h4><p data-i18n="fc2_text">Живое поклонение, которое помогает сфокусироваться на Боге и открыть сердце.</p></div>
-        <div class="feature-card reveal reveal-delay-2"><div class="feature-icon">📖</div><h4 data-i18n="fc3_title">Слово</h4><p data-i18n="fc3_text">Проповедь, которая говорит в жизнь, укрепляет веру и даёт направление.</p></div>
-        <div class="feature-card reveal reveal-delay-3"><div class="feature-icon">🙏</div><h4 data-i18n="fc4_title">Молитва</h4><p data-i18n="fc4_text">Мы молимся друг за друга — потому что церковь живёт в единстве.</p></div>
-      </div>
+      <div class="section-label reveal" data-i18n="sundays_home_label">Воскресное богослужение</div>
+      <h2 class="section-title reveal reveal-delay-1" data-i18n="sundays_home_title">Структура воскресного богослужения</h2>
+      <ol class="sunday-service-list">
+        <li class="sunday-service-card">
+          <img src="assets/images/dom.png" alt="" loading="lazy" decoding="async">
+          <div class="sunday-service-copy">
+            <h3 data-i18n="fc1_title">Общение</h3>
+            <p data-i18n="fc1_text">Перед служением мы проводим время вместе — кофе, разговоры и атмосфера семьи.</p>
+          </div>
+        </li>
+        <li class="sunday-service-card">
+          <img src="assets/images/worsh.jpg" alt="" loading="lazy" decoding="async">
+          <div class="sunday-service-copy">
+            <h3 data-i18n="fc2_title">Прославление</h3>
+            <p data-i18n="fc2_text">Живое поклонение, которое помогает сфокусироваться на Боге и открыть сердце.</p>
+          </div>
+        </li>
+        <li class="sunday-service-card">
+          <img src="assets/images/of1.png" alt="" loading="lazy" decoding="async">
+          <div class="sunday-service-copy">
+            <h3 data-i18n="fc3_title">Слово</h3>
+            <p data-i18n="fc3_text">Проповедь, которая говорит в жизнь, укрепляет веру и даёт направление.</p>
+          </div>
+        </li>
+        <li class="sunday-service-card">
+          <img src="assets/images/mol.JPG" alt="" loading="lazy" decoding="async">
+          <div class="sunday-service-copy">
+            <h3 data-i18n="fc4_title">Молитва</h3>
+            <p data-i18n="fc4_text">Мы молимся друг за друга — потому что церковь живёт в единстве.</p>
+          </div>
+        </li>
+      </ol>
     </div>
   </section>
 </div>
@@ -193,12 +308,14 @@
   <div class="footer-inner">
     <div class="footer-brand">
       <h3>Brama do <em>Nieba</em></h3>
-      <p data-i18n="footer_desc">Церковь Бога в Польше. Познань.</p>
+      <p data-i18n="footer_desc">Kościół Boży w Polsce</p>
       <div style="margin-top:1.2rem;display:flex;gap:0.8rem;flex-wrap:wrap">
+        <div class="social-link">Instagram</div>
         <div class="social-link">YouTube</div>
         <div class="social-link">Facebook</div>
-        <div class="social-link">Instagram</div>
       </div>
+      <a class="footer-privacy-link" href="privacy/index.html" data-page="privacy/index.html" data-i18n="privacy_footer_link">Klauzula informacyjna</a>
+      <button type="button" class="footer-cookie-settings" data-cookie-settings data-i18n="youtube_consent_settings" aria-controls="cookie-notice" aria-expanded="false" hidden>Настройки cookies</button>
     </div>
     <div class="footer-col">
       <h4 data-i18n="footer_pages">Страницы</h4>
@@ -216,7 +333,7 @@
       <h4 data-i18n="footer_contact">Контакты</h4>
       <ul>
         <li><a>Poznań, ul. Eugeniusza Paukszty 1</a></li>
-        <li><a data-i18n="service_time">Воскресенье в 16:00</a></li>
+        <li><a data-i18n="footer_service_time">Воскресенье 16:00</a></li>
       </ul>
     </div>
   </div>
