@@ -1,0 +1,114 @@
+.albums { width:min(94%,820px); margin:5rem auto 2rem; counter-reset:album; }
+.album-row { position:relative; aspect-ratio:2.55; counter-increment:album; }
+.album-stack { position:relative; width:46%; height:100%; }
+.album-row:nth-child(even) .album-stack { margin-left:auto; }
+.album-stack button {
+  position:absolute; width:78%; height:73%; top:5%; left:2%;
+  padding:2% 2% 6%; background:white; border:0; cursor:zoom-in;
+  transform:rotate(-10deg); box-shadow:0 4px 16px #38261230;
+  transition:translate .2s;
+}
+.album-stack button:nth-child(2) { left:20%; top:9%; transform:rotate(9deg); }
+.album-stack button:last-child { left:10%; top:17%; transform:rotate(-2deg); }
+.album-stack button:last-child::after {
+  content:counter(album,decimal-leading-zero); position:absolute;
+  bottom:0; right:5%; font:italic clamp(10px,1.35vw,16px) var(--serif); color:var(--gold);
+}
+.album-stack img { width:100%; height:100%; object-fit:cover; display:block; }
+.album-stack button:focus-visible { z-index:2; outline:3px solid var(--gold); }
+@media (hover:hover) { .album-stack button:hover { translate:0 -5px; } }
+.album-row svg { position:absolute; width:30%; top:52%; left:49%; fill:none; stroke:var(--gold); stroke-width:1.3; stroke-linecap:round; }
+.album-row:nth-child(even) svg { left:21%; transform:scaleX(-1); }
+@media(max-width:600px) {
+  .albums { margin-top:3rem; width:100%; }
+  .album-row { aspect-ratio:1.73; }
+  .album-stack { width:64%; }
+  .album-row svg { left:66%; top:63%; }
+  .album-row:nth-child(even) svg { left:4%; }
+  .album-stack button { padding-bottom:8%; }
+}
+html:has(#album-view[open]) { overflow:hidden; }
+#album-view { margin:auto; border:0; background:transparent; color:white; overflow:visible; }
+#album-view::backdrop { background:#15110df2; }
+#album-view img { display:block; width:90vw; height:78dvh; object-fit:contain; }
+#album-view button { position:fixed; border:0; background:#271d13aa; color:white; cursor:pointer; font:32px/46px var(--sans); width:46px; border-radius:50%; }
+#album-view .dismiss { top:2%; right:2%; }
+#album-view .prev, #album-view .next { top:calc(50% - 23px); }
+#album-view .prev { left:2%; }
+#album-view .next { right:2%; }
+#album-view output { display:block; text-align:center; margin-top:1rem; }
+
+
+
+/* Ivory album, with the church mark above the first print */
+.albums {
+  --arch-height:clamp(72px,13vw,148px);
+  --inset:clamp(7px,1vw,12px);
+  position:relative;
+  isolation:isolate;
+  margin-block:clamp(2.5rem,5vw,5rem) 0;
+  padding-block:var(--arch-height) clamp(2rem,4vw,4rem);
+}
+.albums::before {
+  content:"";
+  position:absolute;
+  z-index:-1;
+  inset:0 max(-9%, -8vw);
+  border-radius:50% 50% 1rem 1rem / var(--arch-height) var(--arch-height) 1rem 1rem;
+  background:var(--bg);
+  box-shadow:inset 0 0 0 var(--inset) var(--bg),
+             inset 0 0 0 calc(var(--inset) + 1px) var(--gold-border);
+}
+.albums::after {
+  content:"";
+  position:absolute;
+  top:calc(var(--arch-height) * .5);
+  left:50%;
+  transform:translate(-50%,-50%);
+  width:clamp(23px,3.4vw,40px);
+  aspect-ratio:73 / 87;
+  background:var(--gold);
+  mask:url("../images/logo.svg") center / contain no-repeat;
+}
+.album-stack button {
+  box-shadow:0 2px 5px #392b1512,0 12px 24px -6px #392b152b;
+}
+@media(max-width:980px) {
+  .albums::before { inset-inline:-4%; }
+}
+
+.album-caption {
+  position:absolute;
+  top:25%; right:2%;
+  width:46%;
+  transform:translateY(-50%);
+  text-align:center;
+  text-wrap:balance;
+  font:italic 400 clamp(18px,2.1vw,25px)/1.15 var(--serif);
+  color:var(--text2);
+}
+.album-caption strong {
+  display:block;
+  font:300 clamp(44px,6.6vw,78px)/1 var(--serif);
+  letter-spacing:-.035em;
+  color:#987326;
+  margin-bottom:.35rem;
+}
+.album-row:nth-child(even) .album-caption { right:auto; left:2%; }
+.album-row:nth-child(4) strong { font-size:clamp(34px,5vw,58px); }
+.album-row:last-child .album-caption { top:48%; }
+@media(max-width:700px) {
+  .album-row { aspect-ratio:1.55; }
+  .album-stack { width:56%; height:80%; top:8%; }
+  .album-caption { width:41%; right:1%; top:30%; font-size:clamp(15px,3.8vw,20px); }
+  .album-row:nth-child(even) .album-caption { left:1%; }
+  .album-caption strong { font-size:clamp(29px,8vw,46px); }
+  .album-row:nth-child(4) strong { font-size:clamp(20px,5.7vw,34px); }
+  .album-row svg { width:28%; left:60%; top:62%; }
+  .album-row:nth-child(even) svg { left:12%; }
+}
+@media(max-width:700px) {
+  .album-caption strong { font-size:clamp(38px,11vw,60px); font-weight:500; }
+  .album-row:nth-child(4) strong { font-size:clamp(22px,6.6vw,42px); }
+  .album-row:last-child strong { font-size:clamp(26px,7vw,42px); }
+}

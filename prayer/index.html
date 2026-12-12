@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
+<link rel="icon" type="image/png" sizes="96x96" href="../assets/images/favicon.png">
+<link rel="icon" type="image/svg+xml" sizes="any" href="../assets/images/favicon.svg">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title data-i18n-title="nav_prayer">Brama do Nieba — Kościół Boży w Polsce</title>
@@ -76,13 +78,8 @@
             <label class="form-label" for="prayer-request" data-i18n="prayer_form_request">Молитвенная нужда</label>
             <textarea class="form-textarea" id="prayer-request" name="message" maxlength="1500" required placeholder="Поделитесь вашей нуждой..." data-i18n-placeholder="prayer_placeholder_request"></textarea>
           </div>
-          <label class="prayer-consent">
-            <input type="checkbox" name="consent" value="yes" required>
-            <span data-i18n="prayer_consent">Я согласен на обработку моей просьбы и её передачу в закрытую группу команды церкви в Telegram. Я могу отозвать согласие, обратившись к церкви.</span>
-          </label>
-          <p class="form-privacy"><span data-i18n="prayer_third_party">Пожалуйста, не указывай чужие имена или другие данные, по которым можно узнать человека.</span> <a href="../privacy/index.html" data-page="../privacy/index.html" data-i18n="privacy_footer_link">Уведомление о конфиденциальности</a></p>
+          <p class="form-privacy"><a href="../privacy/index.html" data-page="../privacy/index.html" data-i18n="privacy_footer_link">Уведомление о конфиденциальности</a></p>
           <button type="submit" class="btn-primary" style="width:100%;padding:1rem" data-i18n="prayer_form_send">Отправить молитву</button>
-          <audio id="prayer-chant" preload="auto" src="../assets/audio/prayer-kyrie.wav?v=5"></audio>
           <p class="prayer-form-notice" role="status" aria-live="polite"></p>
         </form>
       </div>

@@ -34,7 +34,7 @@ export function contactRequestHandler({ inbox, notify }) {
 export function prayerRequestHandler({ inbox, notify }) {
   return requestHandler(inbox, notify, clean => {
     const message = clean('message');
-    if (clean('consent') === 'yes' && message && message.length <= 1500) return { message, consent: true };
+    if (message && message.length <= 1500) return { message };
   }, { contactRequired: false });
 }
 

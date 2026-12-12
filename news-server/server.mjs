@@ -56,35 +56,42 @@ const receivePartnership = partnershipRequestHandler({
   inbox: resolve(process.env.PARTNERSHIP_DATA_DIR ?? resolve(root, 'news-server/data/partnership')),
 });
 const storage = resolve(process.env.NEWS_DATA_FILE ?? resolve(root, 'news-server/data/news.json'));
-let articles = [];
-try {
-  articles = JSON.parse(await readFile(storage, 'utf8'));
-  if (!Array.isArray(articles)) throw new Error('В файле новостей ожидался список.');
-} catch (error) {
-  if (error.code !== 'ENOENT') throw error;
-}
+const eventFile = resolve(process.env.EVENTS_DATA_FILE ?? resolve(dirname(storage), 'events.json'));
+if (eventFile === storage) throw new Error('Для новостей и событий нужны разные файлы.');
+const store = await openStore(storage);
+const events = await openStore(eventFile);
 
-async function save(next) {
-  await mkdir(dirname(storage), { recursive: true, mode: 0o700 });
-  const temporary = storage + '.tmp';
-  await writeFile(temporary, JSON.stringify(next, null, 2) + '\n', { mode: 0o600 });
-  await rename(temporary, storage);
-  articles = next;
+async function openStore(storage) {
+  let articles = [];
+  try {
+    articles = JSON.parse(await readFile(storage, 'utf8'));
+    if (!Array.isArray(articles)) throw new Error('В файле ожидался список.');
+  } catch (error) {
+    if (error.code !== 'ENOENT') throw error;
+  }
+  
+  async function save(next) {
+    await mkdir(dirname(storage), { recursive: true, mode: 0o700 });
+    const temporary = storage + '.tmp';
+    await writeFile(temporary, JSON.stringify(next, null, 2) + '\n', { mode: 0o600 });
+    await rename(temporary, storage);
+    articles = next;
+  }
+  
+  return {
+    all: () => articles,
+    async publish(article) {
+      if (articles.some(item => item.id === article.id)) return;
+      await save([{ ...article, publishedAt: new Date().toISOString() }, ...articles]);
+    },
+    async remove(id) {
+      const next = articles.filter(article => article.id !== id);
+      if (next.length === articles.length) return false;
+      await save(next);
+      return true;
+    },
+  };
 }
-
-const store = {
-  all: () => articles,
-  async publish(article) {
-    if (articles.some(item => item.id === article.id)) return;
-    await save([{ ...article, publishedAt: new Date().toISOString() }, ...articles]);
-  },
-  async remove(id) {
-    const next = articles.filter(article => article.id !== id);
-    if (next.length === articles.length) return false;
-    await save(next);
-    return true;
-  },
-};
 
 const mime = {
   '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8',
@@ -130,11 +137,11 @@ createServer(async (req, res) => {
       res.writeHead(405, { Allow: 'GET, HEAD' }).end();
       return;
     }
-    if (path === '/api/news') {
+    if (path === '/api/news' || path === '/api/events') {
       res.writeHead(200, {
         'Content-Type': 'application/json; charset=utf-8',
         'Cache-Control': 'no-store',
-      }).end(req.method === 'HEAD' ? undefined : JSON.stringify(store.all()));
+      }).end(req.method === 'HEAD' ? undefined : JSON.stringify((path === '/api/events' ? events : store).all()));
       return;
     }
     if (!page.test(path) && !asset.test(path) && !/^\/assets\/audio\/(?:help-(?:(?:ding|notification)\.wav|(?:hello|goodbye)\.mp3)|prayer-kyrie\.wav)$/.test(path)) {
@@ -163,5 +170,5 @@ createServer(async (req, res) => {
 }).listen(port, process.env.HOST ?? '127.0.0.1', () => {
   console.log(`Сайт запущен, порт ${port}.`);
   const admins = new Set((process.env.TELEGRAM_ADMIN_IDS ?? '').split(',').map(id => id.trim()).filter(id => /^\d+$/.test(id)));
-  if (token) void pollTelegram({ token, admins, store });
+  if (token) void pollTelegram({ token, admins, store, events });
 });

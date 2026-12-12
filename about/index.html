@@ -1,14 +1,18 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
+<link rel="icon" type="image/png" sizes="96x96" href="../assets/images/favicon.png">
+<link rel="icon" type="image/svg+xml" sizes="any" href="../assets/images/favicon.svg">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title data-i18n-title="nav_about">Brama do Nieba — Kościół Boży w Polsce</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/css/site.css">
-<script defer src="../assets/js/site.js"></script>
+<link rel="stylesheet" href="../assets/css/site.css?v=mobile1">
+<script defer src="../assets/js/site.js?v=mobile1"></script>
+<link rel="stylesheet" href="../assets/css/history.css?v=mobile1">
+<script defer src="../assets/js/history.js?v=years4"></script>
 </head>
 <body>
 
@@ -147,9 +151,17 @@
       <div class="vision-quote reveal reveal-delay-2">
         <p data-i18n="vision_text">Жизнь рождает жизнь - Бог призвал каждого спасенного человека делиться радостной новостью которая говорит об Иисусе Христе и таким образом жизнь которую мы имеем в Боге зарождается в тех, кто слышит и откликается на Божий призыв! Горя желанием распространять Евангелие церковь стремится к целостности а затем и умножению новых церквей по всей Польше а так же за пределами этой страны</p>
       </div>
+      <div class="albums"></div>
     </div>
   </section>
 </div>
+<dialog id="album-view">
+  <button type="button" class="dismiss">×</button>
+  <button type="button" class="prev">‹</button>
+  <img alt="">
+  <button type="button" class="next">›</button>
+  <output></output>
+</dialog>
 
 <!-- FOOTER -->
 <footer id="main-footer">

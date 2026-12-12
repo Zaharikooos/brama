@@ -230,6 +230,7 @@ const translations = {
     youtube_consent_decline:"Отказаться",
     youtube_consent_details:"Обработка данных",
     youtube_consent_settings:"Настройки cookies",
+    youtube_channel: "Перейти на YouTube",
     youtube_consent_external:"Смотреть на YouTube",
     // MINISTRY
     ministry_title:'Наши служения',
@@ -562,6 +563,7 @@ const translations = {
     youtube_consent_decline:"Odmów",
     youtube_consent_details:"Przetwarzanie danych",
     youtube_consent_settings:"Ustawienia plików cookie",
+    youtube_channel: "Przejdź do YouTube",
     youtube_consent_external:"Oglądaj w YouTube",
     ministry_title:'Nasze służby',
     tab_ministers:"Nasi służący", tab_sundays:'Niedziele', tab_departments:'Służby', tab_community:'Ogólnokościelne',
@@ -886,6 +888,7 @@ const translations = {
     youtube_consent_decline:"Відмовитися",
     youtube_consent_details:"Обробка даних",
     youtube_consent_settings:"Налаштування cookies",
+    youtube_channel: "Перейти на YouTube",
     youtube_consent_external:"Дивитися на YouTube",
     ministry_title:'Наші служіння',
     tab_ministers:"Наші служителі", tab_sundays:'Неділі', tab_departments:'Служіння', tab_community:'Загальноцерковні',
@@ -1210,6 +1213,7 @@ const translations = {
     youtube_consent_decline:"Decline",
     youtube_consent_details:"Data processing",
     youtube_consent_settings:"Cookie settings",
+    youtube_channel: "Go to YouTube",
     youtube_consent_external:"Watch on YouTube",
     ministry_title:'Our Ministries',
     tab_ministers:"Our Ministers", tab_sundays:'Sundays', tab_departments:'Ministries', tab_community:'Church-wide',
@@ -1545,6 +1549,7 @@ const translations = {
     youtube_consent_decline: "Адмовіцца",
     youtube_consent_details: "Апрацоўка даных",
     youtube_consent_settings: "Налады cookies",
+    youtube_channel: "Перайсці на YouTube",
     youtube_consent_external: "Глядзець на YouTube",
     ministry_title: "Наша служэнне",
     tab_ministers: "Нашы служыцелі",
@@ -1700,6 +1705,7 @@ function setLang(lang) {
   document.querySelectorAll('.lang-btn').forEach(b => {
     b.classList.toggle('active', b.textContent.trim() === lang.toUpperCase());
   });
+  document.getElementById('burger')?.setAttribute('aria-label', ({ru:'Меню',uk:'Меню',be:'Меню'})[lang] || 'Menu');
   const t = translations[lang];
   document.querySelectorAll('[data-i18n]').forEach(el => {
     const key = el.getAttribute('data-i18n');
@@ -1746,8 +1752,32 @@ function showPage(path) {
 let menuOpen = false;
 function toggleMenu() {
   menuOpen = !menuOpen;
+  document.getElementById('burger').setAttribute('aria-expanded', String(menuOpen));
   document.getElementById('burger').classList.toggle('open', menuOpen);
   document.getElementById('mobile-menu').classList.toggle('open', menuOpen);
+}
+
+const menuToggle = document.getElementById('burger');
+if (menuToggle) {
+  menuToggle.setAttribute('role','button');
+  menuToggle.tabIndex = 0;
+  menuToggle.setAttribute('aria-controls','mobile-menu');
+  menuToggle.setAttribute('aria-expanded','false');
+  menuToggle.addEventListener('keydown', event => {
+    if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault();
+      toggleMenu();
+    }
+  });
+  document.addEventListener('keydown', event => {
+    if (menuOpen && event.key === 'Escape') {
+      toggleMenu();
+      menuToggle.focus();
+    }
+  });
+  matchMedia('(max-width:1024px)').addEventListener('change', () => {
+    if (menuOpen) toggleMenu();
+  });
 }
 
 // NAV SCROLL
@@ -2231,11 +2261,7 @@ document.addEventListener('DOMContentLoaded', () => {
     Object.hasOwn(translations, savedLang) ? savedLang : 'ru');
   initYouTubeConsent();
   const prayerForm = document.getElementById('prayer-form');
-  if (prayerForm) initRequestForm(prayerForm, () => {
-    const chant = document.getElementById('prayer-chant');
-    chant.currentTime = 0;
-    void chant.play().catch(() => { /* The confirmation remains visible without audio. */ });
-  });
+  if (prayerForm) initRequestForm(prayerForm);
   const partnershipForm = document.getElementById('partnership-form');
   if (partnershipForm) {
     initRequestForm(partnershipForm);

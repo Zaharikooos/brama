@@ -1,16 +1,20 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
+<link rel="icon" type="image/png" sizes="96x96" href="assets/images/favicon.png">
+<link rel="icon" type="image/svg+xml" sizes="any" href="assets/images/favicon.svg">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Brama do Nieba — Kościół Boży w Polsce</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/site.css?v=mobile4">
 <link rel="stylesheet" href="assets/css/news.css">
-<script defer src="assets/js/site.js"></script>
+<script defer src="assets/js/site.js?v=mobile1"></script>
 <script defer src="assets/js/news.js"></script>
+<link rel="stylesheet" href="assets/css/calendar.css">
+<script defer src="assets/js/calendar.js"></script>
 </head>
 <body>
 
@@ -82,28 +86,29 @@
 
   <section class="church-schedule" id="church-schedule" aria-labelledby="church-schedule-title">
     <div class="section-inner">
-      <h2 class="section-title" id="church-schedule-title" data-i18n="church_schedule_title">Расписание церковных мероприятий</h2>
-      <ul class="church-schedule-grid">
-        <li class="church-schedule-card">
-          <h3><a href="ministry/departments/sunday/index.html" data-page="ministry/departments/sunday/index.html" data-i18n="sundays_home_label">Воскресное богослужение</a></h3>
-          <p data-i18n="service_time">Каждое воскресенье в 16:00</p>
-          <p>Poznań, ul. Eugeniusza Paukszty 1</p>
-        </li>
-        <li class="church-schedule-card">
-          <h3><a href="ministry/departments/hg/index.html" data-page="ministry/departments/hg/index.html" data-i18n="dept_hg_name">Домашние группы</a></h3>
-          <p><time datetime="19:00">19:00</time></p>
-        </li>
-        <li class="church-schedule-card">
-          <h3><a href="ministry/departments/youth/index.html" data-page="ministry/departments/youth/index.html" data-i18n="church_schedule_youth">Молодёжная встреча</a></h3>
-          <p><time datetime="18:00">18:00</time></p>
-          <p>Poznań, ul. Eugeniusza Paukszty 1</p>
-        </li>
-        <li class="church-schedule-card">
-          <h3><a href="ministry/departments/bible/index.html" data-page="ministry/departments/bible/index.html" data-i18n="dept_bible_name">Разбор Библии</a></h3>
-          <p><time datetime="19:00">19:00</time></p>
-          <p>Poznań, ul. Eugeniusza Paukszty 1</p>
-        </li>
-      </ul>
+      <div class="label" data-cal="0">Жизнь церкви</div>
+      <div class="bar">
+        <h2 id="church-schedule-title">Календарь <em>событий</em></h2>
+        <div class="mode"><button data-cal="3" id="cal-list">Список</button><button data-cal="4" id="cal-grid">Месяц</button></div>
+      </div>
+      <div class="month">
+        <button id="cal-prev" aria-label="Предыдущий месяц">‹</button>
+        <h3 id="cal-month" aria-live="polite"></h3>
+        <button id="cal-next" aria-label="Следующий месяц">›</button>
+      </div>
+      <p class="note" id="cal-warning" hidden></p>
+      <div id="cal-agenda"></div>
+      <dialog id="cal-modal" aria-labelledby="cal-title">
+        <button class="close" id="cal-close" aria-label="Закрыть">×</button>
+        <img alt="" id="cal-cover">
+        <div class="body">
+          <div class="label" id="cal-date"></div>
+          <h3 id="cal-title"></h3>
+          <p id="cal-body"></p>
+          <p id="cal-place"></p>
+          <a class="btn" id="cal-download" data-cal="10">Добавить в календарь</a>
+        </div>
+      </dialog>
     </div>
   </section>
 
