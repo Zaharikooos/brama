@@ -1,3 +1,4 @@
+import {openMinisters} from './ministers.mjs';
 import { createServer } from 'node:http';
 import { createReadStream } from 'node:fs';
 import { mkdir, readFile, rename, stat, writeFile } from 'node:fs/promises';
@@ -60,6 +61,7 @@ const eventFile = resolve(process.env.EVENTS_DATA_FILE ?? resolve(dirname(storag
 if (eventFile === storage) throw new Error('Для новостей и событий нужны разные файлы.');
 const store = await openStore(storage);
 const events = await openStore(eventFile);
+const ministers = await openMinisters(root,resolve(process.env.MINISTERS_DATA_DIR || resolve(dirname(storage),'ministers')),token);
 
 async function openStore(storage) {
   let articles = [];
@@ -99,7 +101,7 @@ const mime = {
   '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp',
   '.wav': 'audio/wav', '.mp3': 'audio/mpeg',
 };
-const page = /^\/(?:index\.html|(?:about|watch|ministry|beliefs|give|prayer|privacy)\/(?:index\.html)?|ministry\/(?:people|departments|community)\/[a-z-]+\/(?:index\.html)?)?$/;
+const page = /^\/(?:index\.html|(?:about|watch|ministry|beliefs|give|prayer|privacy)\/(?:index\.html)?|ministry\/(?:people|departments|community)\/[a-z0-9-]+\/(?:index\.html)?)?$/;
 const asset = /^\/assets\/(?:css|js|images)\/[a-zA-Z0-9_-]+\.[a-zA-Z0-9]+$/;
 
 createServer(async (req, res) => {
@@ -144,12 +146,21 @@ createServer(async (req, res) => {
       }).end(req.method === 'HEAD' ? undefined : JSON.stringify((path === '/api/events' ? events : store).all()));
       return;
     }
-    if (!page.test(path) && !asset.test(path) && !/^\/assets\/audio\/(?:help-(?:(?:ding|notification)\.wav|(?:hello|goodbye)\.mp3)|prayer-kyrie\.wav)$/.test(path)) {
+    const uploaded = ministers.image(path);
+    if (!uploaded && !/^\/assets\/images\/community\/[a-zA-Z0-9_-]+\.webp$/.test(path) && !page.test(path) && !asset.test(path) && !/^\/assets\/audio\/(?:help-(?:(?:ding|notification)\.wav|(?:hello|goodbye)\.mp3)|prayer-kyrie\.wav)$/.test(path)) {
       res.writeHead(404).end();
       return;
     }
     if (path.endsWith('/')) path += 'index.html';
-    const file = resolve(root, '.' + path);
+    const file = uploaded || resolve(root, '.' + path);
+    if(path.endsWith('.html')) {
+      const profile=/^\/ministry\/people\/[a-z0-9-]+\/index\.html$/.test(path);
+      const html=ministers.render(path,profile?'':await readFile(file,'utf8'));
+      if(html===null){res.writeHead(404).end();return;}
+      res.writeHead(200,{'Content-Type':mime['.html'],'Cache-Control':'no-store','Content-Length':Buffer.byteLength(html)});
+      res.end(req.method==='HEAD'?undefined:html);
+      return;
+    }
     const type = mime[extname(file).toLowerCase()];
     const info = await stat(file);
     if (!type || !info.isFile()) {
@@ -159,7 +170,7 @@ createServer(async (req, res) => {
     res.writeHead(200, {
       'Content-Type': type,
       'Content-Length': info.size,
-      'Cache-Control': path.endsWith('.html') ? 'no-cache' : 'public, max-age=300',
+      'Cache-Control': uploaded ? 'no-store' : 'public, max-age=300',
     });
     if (req.method === 'HEAD') res.end();
     else createReadStream(file).on('error', () => res.destroy()).pipe(res);
@@ -170,5 +181,5 @@ createServer(async (req, res) => {
 }).listen(port, process.env.HOST ?? '127.0.0.1', () => {
   console.log(`Сайт запущен, порт ${port}.`);
   const admins = new Set((process.env.TELEGRAM_ADMIN_IDS ?? '').split(',').map(id => id.trim()).filter(id => /^\d+$/.test(id)));
-  if (token) void pollTelegram({ token, admins, store, events });
+  if (token) void pollTelegram({ token, admins, store, events, ministers });
 });

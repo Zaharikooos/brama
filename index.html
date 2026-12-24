@@ -15,6 +15,8 @@
 <script defer src="assets/js/news.js"></script>
 <link rel="stylesheet" href="assets/css/calendar.css">
 <script defer src="assets/js/calendar.js"></script>
+<link rel="stylesheet" href="assets/css/welcome.css">
+<script defer src="assets/js/welcome.js"></script>
 </head>
 <body>
 
@@ -124,12 +126,25 @@
   <section class="intro-section">
     <div class="section-inner">
       <div class="intro-grid">
-        <div class="intro-img-wrap reveal">
-          <img src="assets/images/f1.png" alt="">
+        <div class="intro-img-wrap intro-gallery reveal" role="group" aria-labelledby="welcome-title">
+          <img class="is-current" src="assets/images/community/home-01.webp" alt="" loading="lazy" decoding="async" draggable="false">
+          <img src="assets/images/community/home-11.webp" alt="" loading="lazy" decoding="async" draggable="false">
+          <img src="assets/images/community/home-02.webp" alt="" loading="lazy" decoding="async" draggable="false">
+          <img src="assets/images/community/home-04.webp" alt="" loading="lazy" decoding="async" draggable="false">
+          <img src="assets/images/community/home-05.webp" alt="" loading="lazy" decoding="async" draggable="false">
+          <img src="assets/images/community/home-06.webp" alt="" loading="lazy" decoding="async" draggable="false">
+          <img src="assets/images/community/home-07.webp" alt="" loading="lazy" decoding="async" draggable="false">
+          <img src="assets/images/community/home-08.webp" alt="" loading="lazy" decoding="async" draggable="false">
+          <img src="assets/images/community/home-09.webp" alt="" loading="lazy" decoding="async" draggable="false">
+          <img src="assets/images/community/home-10.webp" alt="" loading="lazy" decoding="async" draggable="false">
+          <div class="intro-controls" hidden>
+            <button type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M15 5L8 12l7 7"/></svg></button>
+            <button type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+          </div>
         </div>
         <div class="reveal reveal-delay-2">
           <div class="section-label" data-i18n="label_welcome">Добро пожаловать</div>
-          <h2 class="section-title" data-i18n="intro_title">Место, где вы <em>дома</em></h2>
+          <h2 class="section-title" id="welcome-title" data-i18n="intro_title">Место, где вы <em>дома</em></h2>
           <div class="gold-divider"></div>
           <p class="section-body" data-i18n="intro_text">Мы верим, что людям нужно безопасное место, где они чувствуют себя как дома. Место, где Божья любовь проявляется через людей, которые верят в Иисуса Христа. Познавая любовь Божию мы учимся ее проявлять в церкви и мы с удовольствием принимаем гостей, а также открыты для каждого, кто имеет желание присоединиться к нашей духовной христианской семье.</p>
           <br>
@@ -215,7 +230,7 @@
       <p class="section-body group-finder-intro" data-i18n="group_finder_intro">Мы будем рады тебя видеть в тёплой атмосфере домашних групп.</p>
       <div class="group-finder-grid">
         <article class="department-meeting group-finder-card">
-          <img class="group-finder-photo" src="assets/images/minister-zakhar-lead.jpg" alt="" width="420" height="315" loading="lazy" decoding="async">
+          <img class="group-finder-photo" src="assets/images/community/hg-zakhar.webp" alt="" width="420" height="315" loading="lazy" decoding="async">
           <div class="group-finder-card-body">
             <h2 id="group-finder-zakhar" data-i18n="home_group_zakhar">Домашняя группа Захара</h2>
             <dl>
@@ -228,7 +243,7 @@
           </div>
         </article>
         <article class="department-meeting group-finder-card">
-          <img class="group-finder-photo" src="assets/images/dom.png" alt="" width="420" height="315" loading="lazy" decoding="async">
+          <img class="group-finder-photo" src="assets/images/community/hg-roma.webp" alt="" width="420" height="315" loading="lazy" decoding="async">
           <div class="group-finder-card-body">
             <h2 id="group-finder-roma" data-i18n="home_group_roma">Домашняя группа Ромы</h2>
             <dl>
@@ -241,7 +256,7 @@
           </div>
         </article>
         <article class="department-meeting group-finder-card">
-          <img class="group-finder-photo" src="assets/images/dom.png" alt="" width="420" height="315" loading="lazy" decoding="async">
+          <img class="group-finder-photo" src="assets/images/community/hg-aleksey.webp" alt="" width="420" height="315" loading="lazy" decoding="async">
           <div class="group-finder-card-body">
             <h2 id="group-finder-aleksey" data-i18n="home_group_aleksey">Домашняя группа Алексея и Анастасии</h2>
             <dl>
@@ -254,7 +269,7 @@
           </div>
         </article>
         <article class="department-meeting group-finder-card">
-          <img class="group-finder-photo" src="assets/images/dom.png" alt="" width="420" height="315" loading="lazy" decoding="async">
+          <img class="group-finder-photo" src="assets/images/community/hg-masha.webp" alt="" width="420" height="315" loading="lazy" decoding="async">
           <div class="group-finder-card-body">
             <h2 id="group-finder-masha" data-i18n="home_group_masha">Домашняя группа Марии</h2>
             <dl>

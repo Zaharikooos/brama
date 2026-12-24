@@ -1,3 +1,4 @@
+import {ministerMenu, fetchPhoto} from './minister-menu.mjs';
 import { setTimeout as delay } from 'node:timers/promises';
 
 const create = 'Создать объявление';
@@ -5,15 +6,18 @@ const list = 'Удалить объявление';
 const cancel = 'Отмена';
 const addEvent = 'Создать событие';
 const removeEvent = 'Удалить событие';
-const keyboard = { keyboard: [[create, list], [addEvent, removeEvent], [cancel]], resize_keyboard: true };
+const announcements='📢 Объявления', calendar='📅 Календарь', team='👥 Служители', main='🏠 Главное меню';
+const keyboard = {keyboard:[[team],[announcements, calendar],[cancel]],resize_keyboard:true};
+const section=(add,remove)=>({keyboard:[[add,remove],[main,cancel]],resize_keyboard:true});
 const button = (text, callback_data) => ({ text, callback_data });
 const inline = (...rows) => ({ inline_keyboard: rows });
 
-export function createBot({ call, admins, store, events }) {
+export function createBot({ call, admins, store, events, ministers, download, showPhoto, sendBackup, getBackup }) {
   const drafts = new Map();
   const send = (chat_id, text, reply_markup = keyboard) =>
     call('sendMessage', { chat_id, text, reply_markup });
 
+  const edit = ministerMenu({ministers,drafts,send,download,showPhoto,sendBackup,getBackup});
   return async function handle(update) {
     const callback = update.callback_query;
     const message = callback?.message ?? update.message;
@@ -25,13 +29,24 @@ export function createBot({ call, admins, store, events }) {
     if (!callback && text === '/id') return send(chat, `Ваш Telegram ID: ${id}`, { remove_keyboard: true });
     if (!admins.has(id)) {
       if (callback) return call('answerCallbackQuery', { callback_query_id: callback.id, text: 'Доступ закрыт.' });
-      if (text === '/start') return send(chat, 'Управление новостями и событиями доступно администратору. Команда /id покажет ваш Telegram ID.', { remove_keyboard: true });
+      if (text === '/start') return send(chat, 'Управление сайтом доступно администратору. Команда /id покажет ваш Telegram ID.', { remove_keyboard: true });
       return;
     }
 
+    const welcome=()=>{
+      drafts.delete(id);
+      return send(chat,'Brama do Nieba · Управление сайтом\nВыберите раздел.');
+    };
+    if(!callback && [main,'/start','/menu'].includes(text))return welcome();
+    if(!callback && [announcements,calendar].includes(text)){
+      drafts.delete(id);
+      return send(chat,text+' · Выберите действие.',text===calendar?section(addEvent,removeEvent):section(create,list));
+    }
     const draft = drafts.get(id);
     if (callback) {
       await call('answerCallbackQuery', { callback_query_id: callback.id });
+      if(callback.data==='menu:home')return welcome();
+      if(callback.data?.startsWith('m:'))return edit({chat,id,callback,message});
       const [action, key] = (callback.data ?? '').split(':');
       if (action === 'eventPublish' && draft?.stage === 'eventPreview' && draft.key === key) {
         await events.publish({ id:key, ...draft.event });
@@ -73,11 +88,12 @@ export function createBot({ call, admins, store, events }) {
       return send(chat, 'Эта кнопка устарела. Начните заново из меню.');
     }
 
-    if (text === '/start') return send(chat, 'Управление новостями и событиями церкви. Выберите действие.');
+
     if (text === cancel || text === '/cancel') {
       drafts.delete(id);
       return send(chat, 'Текущее действие отменено.');
     }
+    if(text===team || text==='/ministers')return edit({chat,id,text,message});
     if (text === addEvent || text === '/event') {
       drafts.set(id, { stage:'eventTitle', key:String(update.update_id), event:{} });
       return send(chat, 'Введите название события (до 120 символов).');
@@ -88,6 +104,7 @@ export function createBot({ call, admins, store, events }) {
       drafts.set(id, { stage: 'title', key: String(update.update_id) });
       return send(chat, 'Напишите заголовок объявления (до 120 символов).');
     }
+    if (draft?.stage==='minister')return edit({chat,id,text,message});
     if (!draft) return send(chat, 'Выберите действие в меню.');
     if (draft.stage === 'eventTitle') {
       if (!text || text.length > 120) return send(chat, 'Введите название длиной до 120 символов.');
@@ -171,7 +188,7 @@ export function createBot({ call, admins, store, events }) {
   }
 }
 
-export async function pollTelegram({ token, admins, store, events }) {
+export async function pollTelegram({ token, admins, store, events, ministers }) {
   async function call(method, params) {
     const response = await fetch(`https://api.telegram.org/bot${token}/${method}`, {
       method: 'POST',
@@ -184,7 +201,33 @@ export async function pollTelegram({ token, admins, store, events }) {
     return data.result;
   }
 
-  const handle = createBot({ call, admins, store, events });
+  const download=async file_id=>{
+    const file=await call('getFile',{file_id});
+    return fetchPhoto(token,file.file_path);
+  };
+  const showPhoto=async (chat,bytes)=>{
+    const form=new FormData();
+    form.set('chat_id',String(chat));
+    form.set('photo',new Blob([bytes]),'photo.jpg');
+    const res=await fetch('https://api.telegram.org/bot'+token+'/sendPhoto',{method:'POST',body:form,signal:AbortSignal.timeout(20000)});
+    if(!res.ok || !(await res.json()).ok)throw Error('Фото недоступно');
+  };
+  const sendBackup=async(chat,bytes)=>{
+    const form=new FormData();
+    form.set('chat_id',String(chat));
+    form.set('document',new Blob([bytes],{type:'application/json'}),'ministers-'+Date.now()+'.json');
+    form.set('caption','Копия служителей. Для восстановления отправьте её этому же боту через «Служители → Восстановить». Храните файл в личном чате.');
+    const res=await fetch('https://api.telegram.org/bot'+token+'/sendDocument',{method:'POST',body:form,signal:AbortSignal.timeout(20000)});
+    if(!res.ok || !(await res.json()).ok)throw Error('Не удалось отправить копию');
+  };
+  const getBackup=async file_id=>{
+    const file=await call('getFile',{file_id});
+    if(!/^documents\/[\w.-]+$/.test(file.file_path)||!(file.file_size<=2000000))throw Error('Неверный файл');
+    const res=await fetch('https://api.telegram.org/file/bot'+token+'/'+file.file_path,{signal:AbortSignal.timeout(20000),redirect:'error'});
+    if(!res.ok)throw Error('Ошибка загрузки');
+    return Buffer.from(await res.arrayBuffer());
+  };
+  const handle = createBot({ call, admins, store, events, ministers, download, showPhoto, sendBackup, getBackup });
   let offset = 0;
   while (true) {
     try {

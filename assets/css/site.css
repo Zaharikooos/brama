@@ -1143,7 +1143,7 @@
 #donation-checkout { margin-block-end: 1rem; }
 
 @media (hover: hover) and (pointer: fine) {
-  body { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22'%3E%3Ccircle cx='11' cy='11' r='8' fill='%23bc912f' fill-opacity='.26' stroke='%23745419' stroke-width='1.5'/%3E%3Ccircle cx='11' cy='11' r='2' fill='%23a67820'/%3E%3C/svg%3E") 11 11, auto; }
+  body { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22'%3E%3Ccircle cx='11' cy='11' r='8' fill='none' stroke='%23bc912f' stroke-width='1.5'/%3E%3C/svg%3E") 11 11, auto; }
 }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .group-finder-card, .give-card { transition: transform .24s ease, box-shadow .24s ease; }
